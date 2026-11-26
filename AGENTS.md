@@ -48,19 +48,24 @@ src/
       sign-up/page.tsx
     api/auth/[...all]/   # Better Auth handler (GET + POST)
     dashboard/page.tsx   # session-gated landing page for every role
-    layout.tsx           # fonts, metadata, header, Toaster
-    page.tsx             # marketing homepage (hero)
+    menu/page.tsx        # public menu search, filters, sorting and pagination
+    menu/[id]/page.tsx   # protected item details and order request
+    layout.tsx           # fonts, metadata, header, footer, Toaster
+    page.tsx             # marketing homepage and featured menu
     globals.css          # brand tokens + shadcn theme
   components/
     site-header.tsx      # responsive navbar, session-aware
+    site-footer.tsx      # global footer
     user-menu.tsx        # avatar dropdown + sign out
+    menu/                # menu cards, featured menu and order form
     hero.tsx, logo.tsx, user-avatar.tsx
     auth/                # Google button, password checklist
     ui/                  # shadcn primitives (card, field, input, button, toast, …)
   lib/
     auth.ts              # Better Auth server config (server-only)
     auth.client.ts       # createAuthClient + typed hooks
-    api.ts               # bearer-token fetch wrapper for the Express API
+    api.ts               # public and bearer-token fetch helpers for the Express API
+  types/menu.ts          # shared menu API types
     password.ts          # shared password rules
     utils.ts             # cn helper
 ```
@@ -129,6 +134,6 @@ so `createAuthClient` intentionally relies on the same-origin default.
 
 - Vendor, admin and customer dashboards are placeholders; only the shared `/dashboard` landing
   exists today.
-- `/menu` and `/orders` are linked from the header but not implemented yet.
+- `/orders` and the role-specific dashboard pages are still pending. Public `/menu` browsing, protected item details and order creation are implemented in the current storefront milestone.
 - Stripe checkout/webhook, ImgBB uploads and the Express API live in the server repository.
 - Google credentials are still missing locally, so the social button is untested end to end.
