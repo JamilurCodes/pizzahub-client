@@ -22,7 +22,7 @@ export function Hero() {
       <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/5 to-black/25" />
 
       <div className="relative mx-auto flex min-h-136 max-w-370 items-center px-5 py-20 sm:min-h-152 sm:px-8 sm:py-24 lg:min-h-[min(calc(100svh-6rem),56rem)] lg:px-10 lg:py-28">
-        <div className="max-w-184">
+        <div className="animate-rise-in max-w-184">
           <p className="text-[0.72rem] font-semibold uppercase tracking-[0.24em] text-brand-orange">
             Pizza, thoughtfully sourced
           </p>
