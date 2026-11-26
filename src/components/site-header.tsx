@@ -11,11 +11,16 @@ import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth.client"
 import { cn } from "@/lib/utils"
 
-const navLinks = [
+const publicLinks = [
   { href: "/", label: "Home" },
   { href: "/menu", label: "Browse menu" },
-  { href: "/orders", label: "My orders" },
 ] as const
+
+function dashboardLabel(role?: string | null) {
+  if (role === "vendor") return "Vendor dashboard"
+  if (role === "admin") return "Admin dashboard"
+  return "My dashboard"
+}
 
 function isActive(pathname: string, href: string) {
   if (href === "/") return pathname === "/"
@@ -27,11 +32,17 @@ export function SiteHeader() {
   const router = useRouter()
   const { data: session } = authClient.useSession()
   const user = session?.user
-  const [menuOpen, setMenuOpen] = useState(false)
+  const [menuOpenPath, setMenuOpenPath] = useState<string | null>(null)
   const [scrolled, setScrolled] = useState(false)
   const [signingOut, setSigningOut] = useState(false)
 
-  const links = user ? navLinks : navLinks.filter((link) => link.href !== "/orders")
+  // The mobile menu belongs to the route it was opened on, so navigation
+  // (including browser back/forward) closes it without an effect.
+  const menuOpen = menuOpenPath === pathname
+
+  const links = user
+    ? [...publicLinks, { href: "/dashboard", label: dashboardLabel(user.role) }]
+    : publicLinks
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8)
@@ -44,7 +55,7 @@ export function SiteHeader() {
     if (!menuOpen) return
 
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setMenuOpen(false)
+      if (event.key === "Escape") setMenuOpenPath(null)
     }
 
     window.addEventListener("keydown", onKeyDown)
@@ -55,7 +66,7 @@ export function SiteHeader() {
     setSigningOut(true)
     await authClient.signOut()
     setSigningOut(false)
-    setMenuOpen(false)
+    setMenuOpenPath(null)
     toast.add({ type: "success", title: "Signed out", description: "See you at the next slice." })
     router.push("/")
     router.refresh()
@@ -64,7 +75,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b border-black/[0.06] bg-white/95 backdrop-blur-md transition-shadow duration-300",
+        "sticky top-0 z-50 border-b border-black/6 bg-white/95 backdrop-blur-md transition-shadow duration-300",
         scrolled && "shadow-[0_10px_30px_-18px_rgba(23,19,16,0.45)]",
       )}
     >
@@ -126,7 +137,9 @@ export function SiteHeader() {
 
           <button
             type="button"
-            onClick={() => setMenuOpen((open) => !open)}
+            onClick={() =>
+              setMenuOpenPath((open) => (open === pathname ? null : pathname))
+            }
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
@@ -140,7 +153,7 @@ export function SiteHeader() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="animate-in border-t border-black/[0.06] bg-white fade-in slide-in-from-top-2 duration-200 lg:hidden"
+          className="animate-in border-t border-black/6 bg-white fade-in slide-in-from-top-2 duration-200 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="mx-auto max-w-370 px-5 py-4 sm:px-8">
             <ul className="flex flex-col">
@@ -151,10 +164,10 @@ export function SiteHeader() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      onClick={() => setMenuOpen(false)}
+                      onClick={() => setMenuOpenPath(null)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center justify-between border-b border-black/[0.06] py-3.5 text-base font-medium text-ink/75 transition-colors hover:text-ink",
+                        "flex items-center justify-between border-b border-black/6 n py-3.5 text-base font-medium text-ink/75 transition-colors hover:text-ink",
                         active && "text-brand",
                       )}
                     >
@@ -168,7 +181,7 @@ export function SiteHeader() {
 
             {user ? (
               <div className="mt-4 flex flex-col gap-2 pb-2">
-                <div className="mb-1 flex items-center gap-3 rounded-xl bg-black/[0.03] p-3">
+                <div className="mb-1 flex items-center gap-3 rounded-xl bg-black/3 p-3">
                   <UserAvatar name={user.name} image={user.image} className="size-10" />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
@@ -178,7 +191,7 @@ export function SiteHeader() {
 
                 <Link
                   href="/dashboard"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => setMenuOpenPath(null)}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/10 text-sm font-semibold text-ink transition-colors hover:bg-black/4"
                 >
                   <LayoutDashboard className="size-4" />
@@ -199,7 +212,7 @@ export function SiteHeader() {
               <div className="mt-4 flex flex-col gap-2 pb-2">
                 <Link
                   href="/sign-up"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => setMenuOpenPath(null)}
                   className="inline-flex h-12 items-center justify-center gap-2 rounded-xl bg-brand px-6 text-sm font-semibold text-white transition-colors hover:bg-brand-dark"
                 >
                   Join PizzaHub
@@ -207,7 +220,7 @@ export function SiteHeader() {
                 </Link>
                 <Link
                   href="/sign-in"
-                  onClick={() => setMenuOpen(false)}
+                  onClick={() => setMenuOpenPath(null)}
                   className="inline-flex h-12 items-center justify-center rounded-xl border border-black/10 text-sm font-semibold text-ink transition-colors hover:bg-black/4"
                 >
                   Sign in

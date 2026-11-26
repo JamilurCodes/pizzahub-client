@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, type FormEvent } from "react"
+import { useState, type SubmitEvent } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { ArrowRight, Eye, EyeOff, LockKeyhole, Mail } from "lucide-react"
@@ -11,13 +11,14 @@ import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth.client"
+import { getSafeCallbackURL } from "@/lib/navigation"
 
 export default function SignInPage() {
   const router = useRouter()
   const [submitting, setSubmitting] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
 
-  const onSubmit = async (event: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
@@ -36,11 +37,13 @@ export default function SignInPage() {
 
     setSubmitting(true)
 
+    const destination = getSafeCallbackURL("/dashboard")
+
     const { error } = await authClient.signIn.email({
       email,
       password,
       rememberMe,
-      callbackURL: "/dashboard",
+      callbackURL: destination,
     })
 
     if (error) {
@@ -58,7 +61,7 @@ export default function SignInPage() {
       title: "Welcome back",
       description: "You're signed in. Let's find you a slice.",
     })
-    router.push("/dashboard")
+    router.push(destination)
     router.refresh()
   }
 
@@ -76,13 +79,13 @@ export default function SignInPage() {
         </p>
       </div>
 
-      <Card className="gap-0 rounded-3xl py-0 shadow-[0_30px_80px_-40px_rgba(23,19,16,0.35)] ring-1 ring-black/[0.06]">
+      <Card className="gap-0 rounded-3xl py-0 shadow-[0_30px_80px_-40px_rgba(23,19,16,0.35)] ring-1 ring-black/6">
         <CardContent className="p-6 sm:p-8">
           <GoogleAuthButton label="Continue with Google" />
 
           <div className="relative my-5">
             <div className="absolute inset-0 flex items-center">
-              <span className="w-full border-t border-black/[0.08]" />
+              <span className="w-full border-t border-black/8" />
             </div>
             <div className="relative flex justify-center">
               <span className="bg-white px-3 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">

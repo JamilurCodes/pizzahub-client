@@ -14,18 +14,15 @@ live in the companion server repository.
   auth layout, inline password rules, toast feedback and post-auth redirects.
 - **Role-aware navigation** — the header swaps “Sign in / Join” for a profile menu once a session
   exists, hides private links when logged out and signs out without a reload.
-- **JWT access to the API** — the client mints a short-lived Better Auth JWT and sends it as a
-  bearer token to the Express API.
-- **Protected dashboard** — server-side session gate that redirects unauthenticated visitors to
-  `/sign-in`.
-- **Responsive by default** — mobile menu with keyboard support, fluid type and layouts verified at
-  390 px, 768 px and 1440 px.
+- **Public menu** — database-backed featured items, name search, category/location filters, price sorting and pagination.
+- **Menu details and order requests** — protected item details, delivery date/address form, pending order creation and server-side ownership/business-rule checks.
+- **JWT access to the API** — public requests do not require a token; protected requests mint a short-lived Better Auth JWT and send it as a bearer token to Express.
+- **Protected dashboard** — server-side session gate that redirects unauthenticated visitors to `/sign-in`.
+- **Responsive by default** — mobile menu with keyboard support, fluid type and layouts verified at 390 px, 768 px and 1440 px.
 
-### Roadmap
+### Remaining roadmap
 
-Menu browsing, item details, the order flow, vendor/customer/admin dashboards, Stripe success and
-cancel pages, profile settings and Motion animations are being added next. See `AGENTS.md` for the
-architecture and conventions.
+Vendor, customer and admin dashboard experiences, My Orders, profile settings, ImgBB upload UI, Stripe success/cancel pages, subscription management, charts, Motion animations and automated tests are still to be completed. See `AGENTS.md` for the architecture and conventions.
 
 ## Tech stack
 
@@ -63,6 +60,7 @@ npm run build
 | --- | --- | --- |
 | `BETTER_AUTH_SECRET` | yes | Signs sessions and encrypts JWKS private keys |
 | `BETTER_AUTH_URL` | yes | Public origin, also the JWT issuer/audience |
+| `NEXT_PUBLIC_BETTER_AUTH_URL` | no | Browser auth client origin; defaults to the current origin when omitted |
 | `MONGODB_URI` | yes | MongoDB connection string (shared with the API) |
 | `GOOGLE_CLIENT_ID` | for Google login | OAuth client id |
 | `GOOGLE_CLIENT_SECRET` | for Google login | OAuth client secret |
@@ -80,7 +78,8 @@ src/
     dashboard/                # session-gated landing page
     layout.tsx, page.tsx      # shell, metadata, homepage
   components/
-    site-header.tsx, user-menu.tsx, hero.tsx, logo.tsx
+    site-header.tsx, site-footer.tsx, user-menu.tsx, hero.tsx, logo.tsx
+    menu/                     # menu cards, featured items and order form
     auth/                     # Google button, password checklist
     ui/                       # shadcn primitives
   lib/
