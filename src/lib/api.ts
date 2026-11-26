@@ -1,4 +1,4 @@
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000";
+export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:5000").replace(/\/+$/, "");
 
 export class ApiError extends Error {
   readonly status: number;
@@ -17,40 +17,7 @@ type ErrorPayload = {
   details?: unknown;
 };
 
-/**
- * Better Auth keeps the session in an httpOnly cookie, so the JWT has to be
- * minted by the auth server before the Express API can be called.
- */
-export async function getApiToken() {
-  const response = await fetch("/api/auth/token", { cache: "no-store" });
-
-  if (!response.ok) {
-    throw new ApiError(401, "Your session expired. Please sign in again.");
-  }
-
-  const payload = (await response.json()) as { token?: string };
-
-  if (!payload.token) {
-    throw new ApiError(401, "Your session expired. Please sign in again.");
-  }
-
-  return payload.token;
-}
-
-export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise<T> {
-  const token = await getApiToken();
-  const isFormData = init.body instanceof FormData;
-
-  const response = await fetch(`${API_URL}${path}`, {
-    ...init,
-    headers: {
-      ...(init.body && !isFormData ? { "Content-Type": "application/json" } : {}),
-      ...init.headers,
-      Authorization: `Bearer ${token}`,
-    },
-    cache: "no-store",
-  });
-
+export async function readResponse<T>(response: Response): Promise<T> {
   const payload = (await response.json().catch(() => null)) as
     | (ErrorPayload & T)
     | null;
@@ -64,4 +31,67 @@ export async function apiFetch<T>(path: string, init: RequestInit = {}): Promise
   }
 
   return payload as T;
+}
+
+/** Use this for public endpoints that must work before a visitor signs in. */
+export async function publicApiFetch<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
+  const response = await fetch(`${API_URL}${path}`, {
+    ...init,
+    headers: new Headers(init.headers),
+    cache: init.cache ?? "no-store",
+  });
+
+  return readResponse<T>(response);
+}
+
+/**
+ * Better Auth keeps the session in an httpOnly cookie. The JWT plugin mints a
+ * separate short-lived token for the Express API.
+ */
+export async function getApiToken(): Promise<string> {
+  const response = await fetch("/api/auth/token", {
+    cache: "no-store",
+    credentials: "same-origin",
+  });
+
+  if (!response.ok) {
+    throw new ApiError(401, "Your session has expired. Please sign in again.");
+  }
+
+  const payload = (await response.json().catch(() => null)) as
+    | { token?: string }
+    | null;
+
+  if (!payload?.token) {
+    throw new ApiError(401, "Your session has expired. Please sign in again.");
+  }
+
+  return payload.token;
+}
+
+/** Use this for Express endpoints protected by Better Auth JWT verification. */
+export async function apiFetch<T>(
+  path: string,
+  init: RequestInit = {},
+): Promise<T> {
+  const token = await getApiToken();
+  const headers = new Headers(init.headers);
+  const isFormData = typeof FormData !== "undefined" && init.body instanceof FormData;
+
+  if (init.body && !isFormData && !headers.has("Content-Type")) {
+    headers.set("Content-Type", "application/json");
+  }
+
+  headers.set("Authorization", `Bearer ${token}`);
+
+  const response = await fetch(`${API_URL}${path}`, {
+    ...init,
+    headers,
+    cache: "no-store",
+  });
+
+  return readResponse<T>(response);
 }
