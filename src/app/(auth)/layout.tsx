@@ -7,7 +7,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
   return (
     <div className="grid flex-1 lg:grid-cols-[1.02fr_0.98fr]">
       <div className="flex items-center justify-center px-5 py-12 sm:px-8 lg:min-h-[calc(100svh-6rem)] lg:py-16">
-        <div className="w-full max-w-[27rem]">{children}</div>
+        <div className="w-full max-w-108">{children}</div>
       </div>
 
       <aside className="relative hidden min-h-[calc(100svh-6rem)] overflow-hidden lg:block">
