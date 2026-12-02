@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
-import { ArrowRight, LayoutDashboard, LogOut, Menu, X } from "lucide-react"
+import { ArrowRight, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react"
 import { Logo } from "@/components/logo"
 import { UserAvatar } from "@/components/user-avatar"
 import { UserMenu } from "@/components/user-menu"
@@ -167,7 +167,7 @@ export function SiteHeader() {
                       onClick={() => setMenuOpenPath(null)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center justify-between border-b border-black/6 n py-3.5 text-base font-medium text-ink/75 transition-colors hover:text-ink",
+                        "flex items-center justify-between border-b border-black/6 py-3.5 text-base font-medium text-ink/75 transition-colors hover:text-ink",
                         active && "text-brand",
                       )}
                     >
@@ -196,6 +196,15 @@ export function SiteHeader() {
                 >
                   <LayoutDashboard className="size-4" />
                   Dashboard
+                </Link>
+
+                <Link
+                  href="/dashboard/profile"
+                  onClick={() => setMenuOpenPath(null)}
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/10 text-sm font-semibold text-ink transition-colors hover:bg-black/4"
+                >
+                  <UserRound className="size-4" />
+                  Profile settings
                 </Link>
 
                 <button

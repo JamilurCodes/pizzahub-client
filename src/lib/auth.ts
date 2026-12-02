@@ -67,6 +67,27 @@ export const auth = betterAuth({
           };
         },
       },
+      update: {
+        before: async (data, context) => {
+          /**
+           * `role` stays `input: true` because vendor sign-up sends it and
+           * `/sign-up/email` passes it to the create hook. The same flag lets
+           * `/update-user` accept it too, and deleting it here would not work:
+           * hook results are merged into the original payload, so the client
+           * value would survive. Re-assert the role already stored on the
+           * session instead, which pins it to the value minted at sign-up.
+           */
+          if (data.role === undefined) return;
+
+          const currentRole = context?.context.session?.user.role;
+
+          return {
+            data: {
+              role: typeof currentRole === "string" ? currentRole : "customer",
+            },
+          };
+        },
+      },
     },
   },
   plugins: [

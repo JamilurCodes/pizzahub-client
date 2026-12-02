@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { ChevronDown, LayoutDashboard, LogOut } from "lucide-react"
+import { ChevronDown, LayoutDashboard, LogOut, UserRound } from "lucide-react"
 import { UserAvatar } from "@/components/user-avatar"
 import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth.client"
@@ -102,6 +102,16 @@ export function UserMenu({ name, email, image, role }: UserMenuProps) {
           >
             <LayoutDashboard className="size-4" />
             Dashboard
+          </Link>
+
+          <Link
+            href="/dashboard/profile"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-black/3 hover:text-ink"
+          >
+            <UserRound className="size-4" />
+            Profile settings
           </Link>
 
           <button
