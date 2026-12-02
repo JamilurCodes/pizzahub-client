@@ -18,7 +18,7 @@ export default function SignInPage() {
   const [submitting, setSubmitting] = useState(false)
   const [showPassword, setShowPassword] = useState(false)
 
-  const onSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+  const handleOnSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
@@ -94,7 +94,7 @@ export default function SignInPage() {
             </div>
           </div>
 
-          <form onSubmit={onSubmit} noValidate>
+          <form onSubmit={handleOnSubmit} noValidate>
             <FieldGroup className="gap-4">
               <Field>
                 <FieldLabel htmlFor="signin-email">Email</FieldLabel>

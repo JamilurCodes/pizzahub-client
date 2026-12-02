@@ -60,7 +60,7 @@ export default function SignUpPage() {
   const [showPassword, setShowPassword] = useState(false)
   const [submitting, setSubmitting] = useState(false)
 
-  const onSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
+  const handleOnSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault()
 
     const formData = new FormData(event.currentTarget)
@@ -167,7 +167,7 @@ export default function SignUpPage() {
             </div>
           </div>
 
-          <form onSubmit={onSubmit} noValidate>
+          <form onSubmit={handleOnSubmit} noValidate>
             <FieldGroup className="gap-4">
               <Field>
                 <FieldLabel htmlFor="name">Full name</FieldLabel>

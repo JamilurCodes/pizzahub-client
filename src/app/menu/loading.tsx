@@ -10,7 +10,7 @@ export default function MenuLoading() {
       <div className="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {Array.from({ length: 6 }).map((_, index) => (
           <div key={index} className="overflow-hidden rounded-2xl border border-black/6 bg-white">
-            <div className="aspect-[4/3] bg-black/5" />
+            <div className="aspect-4/3 bg-black/5" />
             <div className="space-y-3 p-5">
               <div className="h-3 w-24 rounded bg-black/10" />
               <div className="h-5 w-3/4 rounded bg-black/10" />

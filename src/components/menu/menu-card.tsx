@@ -16,7 +16,7 @@ export function MenuCard({ item }: { item: MenuItem }) {
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/6 bg-white shadow-[0_12px_36px_-28px_rgba(23,19,16,0.45)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_20px_45px_-28px_rgba(23,19,16,0.4)]">
       <Link
         href={`/menu/${item.id}`}
-        className="relative block aspect-[4/3] overflow-hidden bg-[#f0e5d8] focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brand"
+        className="relative block aspect-4/3 overflow-hidden bg-[#f0e5d8] focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brand"
         aria-label={`View ${item.itemName} details`}
       >
         <Image
