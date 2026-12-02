@@ -34,3 +34,18 @@ export type VendorOrdersResponse = {
 export type OrderResponse = {
   order: VendorOrder;
 };
+
+/** An order as returned by `GET /api/orders/mine`, with the vendor attached. */
+export type CustomerOrder = Omit<VendorOrder, "customer"> & {
+  vendor: {
+    id: string;
+    name: string;
+    businessName: string | null;
+    image: string | null;
+    premium: boolean;
+  } | null;
+};
+
+export type CustomerOrdersResponse = {
+  orders: CustomerOrder[];
+};

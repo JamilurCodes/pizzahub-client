@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState } from "react"
 import Image from "next/image"
@@ -18,6 +18,7 @@ import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { UserAvatar } from "@/components/user-avatar"
 import { ApiError, apiFetch } from "@/lib/api"
+import { formatOrderDate, formatOrderPrice } from "@/lib/order-format"
 import { cn } from "@/lib/utils"
 import type { OrderResponse, OrderStatus, VendorOrder } from "@/types/order"
 
@@ -38,19 +39,6 @@ const emptyLabels: Record<Filter, string> = {
   rejected: "rejected orders",
   cancelled: "cancelled orders",
   all: "orders",
-}
-
-const currency = new Intl.NumberFormat("en-US", {
-  style: "currency",
-  currency: "USD",
-  maximumFractionDigits: 2,
-})
-
-const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" })
-
-function formatDate(value: string) {
-  const date = new Date(value)
-  return Number.isNaN(date.getTime()) ? "—" : dateFormatter.format(date)
 }
 
 export function VendorOrderList({ orders }: { orders: VendorOrder[] }) {
@@ -85,7 +73,7 @@ export function VendorOrderList({ orders }: { orders: VendorOrder[] }) {
         title: status === "accepted" ? "Order accepted" : "Order rejected",
         description:
           status === "accepted"
-            ? `${order.itemName} is confirmed for ${formatDate(order.deliveryDate)}.`
+            ? `${order.itemName} is confirmed for ${formatOrderDate(order.deliveryDate)}.`
             : `${order.customer?.name ?? "The customer"} will see that this order was rejected.`,
       })
 
@@ -190,10 +178,10 @@ export function VendorOrderList({ orders }: { orders: VendorOrder[] }) {
                           <StatusBadge status={order.status} />
                         </div>
                         <p className="mt-1 text-xs text-muted-foreground">
-                          Ordered {formatDate(order.createdAt)}
+                          Ordered {formatOrderDate(order.createdAt)}
                         </p>
                       </div>
-                      <p className="text-lg font-bold text-brand">{currency.format(order.price)}</p>
+                      <p className="text-lg font-bold text-brand">{formatOrderPrice(order.price)}</p>
                     </div>
 
                     <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-black/3 px-3 py-2">
@@ -219,7 +207,7 @@ export function VendorOrderList({ orders }: { orders: VendorOrder[] }) {
                           <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                             Delivery date
                           </dt>
-                          <dd className="font-medium text-ink">{formatDate(order.deliveryDate)}</dd>
+                          <dd className="font-medium text-ink">{formatOrderDate(order.deliveryDate)}</dd>
                         </div>
                       </div>
 
