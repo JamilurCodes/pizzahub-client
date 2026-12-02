@@ -50,3 +50,21 @@ export type FeaturedMenuResponse = {
 export type MenuDetailsResponse = {
   item: MenuItem;
 };
+
+/** A vendor's own item; the public `vendor` relation is not included. */
+export type VendorMenuItem = Omit<MenuItem, "vendor">;
+
+export type VendorMenuListResponse = {
+  items: VendorMenuItem[];
+};
+
+export type VendorMenuItemResponse = {
+  item: VendorMenuItem;
+};
+
+export type UploadResponse = {
+  url: string;
+  displayUrl: string;
+  thumb: string;
+  deleteUrl: string;
+};
