@@ -174,7 +174,33 @@ npm run make-admin -- you@example.com
 
 Sign out and back in so the new role is loaded.
 
-### 4. Stripe (premium subscriptions)
+### 4. Load demo data (optional)
+
+The server ships a repeatable seed that migrates older menu documents and fills
+the marketplace with a realistic dataset. The client must be running, because
+the script signs the demo accounts up through Better Auth:
+
+```bash
+cd ../pizzahub-server
+$env:SEED_PASSWORD="PizzaHub123!"
+npm run seed
+```
+
+| Role | Email | Password |
+| --- | --- | --- |
+| Admin | `admin@pizzahub.test` | `SEED_PASSWORD` |
+| Vendor (Premium) | `crustandember@pizzahub.test` | `SEED_PASSWORD` |
+| Vendor | `slicestreet@pizzahub.test` | `SEED_PASSWORD` |
+| Vendor | `goldenslice@pizzahub.test` | `SEED_PASSWORD` |
+| Customer | `customer@pizzahub.test` | `SEED_PASSWORD` |
+| Customer | `customer2@pizzahub.test` | `SEED_PASSWORD` |
+
+It produces 12 approved items (two per category), 2 pending items for the
+moderation queue, one rejected and one inactive item, 6 orders across every
+status and one succeeded transaction. These accounts are for demos only; change
+the password before exposing them publicly.
+
+### 5. Stripe (premium subscriptions)
 
 1. Put the test keys in `pizzahub-server/.env`.
 2. Forward webhooks locally:
@@ -191,7 +217,7 @@ The webhook handles `checkout.session.completed`, `checkout.session.async_paymen
 `checkout.session.async_payment_failed` and `checkout.session.expired`. Transactions are
 idempotent through a unique index on the Stripe session id.
 
-### 5. ImgBB (optional locally)
+### 6. ImgBB (optional locally)
 
 Create a key at <https://api.imgbb.com/> and set `IMGBB_API_KEY` in the server environment. Without
 it the upload endpoint returns `503`, and the menu form falls back to pasting image URLs.
