@@ -18,8 +18,8 @@ export function Hero() {
         className="object-cover object-center"
       />
 
-      <div className="absolute inset-0 bg-linear-to-r from-black/90 via-black/55 to-black/15" />
-      <div className="absolute inset-0 bg-linear-to-t from-black/60 via-black/5 to-black/25" />
+      <div className="absolute inset-0 bg-linear-to-r from-ink/90 via-ink/55 to-ink/15" />
+      <div className="absolute inset-0 bg-linear-to-t from-ink/60 via-ink/5 to-ink/25" />
 
       <div className="relative mx-auto flex min-h-136 max-w-370 items-center px-5 py-20 sm:min-h-152 sm:px-8 sm:py-24 lg:min-h-[min(calc(100svh-6rem),56rem)] lg:px-10 lg:py-28">
         <div className="animate-rise-in max-w-184">

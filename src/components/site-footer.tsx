@@ -23,7 +23,7 @@ const socialLinks = [
 
 export function SiteFooter() {
   return (
-    <footer className="border-t border-black/6 bg-white">
+    <footer className="border-t border-black/6 bg-card">
       <div className="mx-auto grid w-full max-w-370 gap-10 px-5 py-12 sm:px-8 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.2fr] lg:px-10 lg:py-16">
         <div className="max-w-sm">
           <Link
@@ -46,7 +46,7 @@ export function SiteFooter() {
                 target="_blank"
                 rel="noreferrer noopener"
                 aria-label={label}
-                className="inline-flex size-9 items-center justify-center rounded-xl border border-black/10 text-ink/65 outline-none transition-colors hover:border-brand/30 hover:bg-brand/5 hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/40"
+                className="inline-flex size-9 items-center justify-center rounded-xl border border-black/10 text-foreground/65 outline-none transition-colors hover:border-brand/30 hover:bg-brand/5 hover:text-brand focus-visible:ring-3 focus-visible:ring-ring/40"
               >
                 <Icon aria-hidden="true" className="size-4" />
               </a>
@@ -55,7 +55,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-ink">Explore</h2>
+          <h2 className="text-sm font-semibold text-foreground">Explore</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             {exploreLinks.map((link) => (
               <li key={link.label}>
@@ -68,7 +68,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-ink">Your account</h2>
+          <h2 className="text-sm font-semibold text-foreground">Your account</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             {accountLinks.map((link) => (
               <li key={link.label}>
@@ -81,7 +81,7 @@ export function SiteFooter() {
         </div>
 
         <div>
-          <h2 className="text-sm font-semibold text-ink">Get in touch</h2>
+          <h2 className="text-sm font-semibold text-foreground">Get in touch</h2>
           <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
             <li>
               <a

@@ -158,9 +158,9 @@ export function PaymentStatus({ sessionId }: { sessionId?: string }) {
   }
 
   return (
-    <div className="rounded-2xl border border-black/6 bg-white p-8 text-center shadow-sm">
+    <div className="rounded-2xl border border-black/6 bg-card p-8 text-center shadow-sm">
       <LoaderCircle className="mx-auto size-9 animate-spin text-brand" />
-      <h1 className="mt-3 text-2xl font-semibold text-ink">Confirming your payment…</h1>
+      <h1 className="mt-3 text-2xl font-semibold text-foreground">Confirming your payment…</h1>
       <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
         Stripe has sent you back to PizzaHub. We are waiting for the webhook to activate Premium on
         your account.

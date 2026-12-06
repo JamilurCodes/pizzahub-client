@@ -138,15 +138,15 @@ export function VendorMenuList({ items }: { items: VendorMenuItem[] }) {
             className={cn(
               "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors",
               filter === value
-                ? "bg-ink text-white"
-                : "bg-white text-ink/65 ring-1 ring-black/8 hover:bg-black/3 hover:text-ink",
+                ? "bg-foreground text-background"
+                : "bg-card text-foreground/65 ring-1 ring-black/8 hover:bg-black/3 hover:text-foreground",
             )}
           >
             {filterLabels[value]}
             <span
               className={cn(
                 "rounded-full px-1.5 py-0.5 text-[0.65rem]",
-                filter === value ? "bg-white/15 text-white" : "bg-black/6 text-ink/60",
+                filter === value ? "bg-background/15 text-background" : "bg-black/6 text-foreground/60",
               )}
             >
               {counts[value]}
@@ -156,8 +156,8 @@ export function VendorMenuList({ items }: { items: VendorMenuItem[] }) {
       </div>
 
       {visibleItems.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-black/15 bg-white/70 px-6 py-10 text-center">
-          <p className="text-sm font-semibold text-ink">No {filterLabels[filter].toLowerCase()}</p>
+        <div className="rounded-2xl border border-dashed border-black/15 bg-card/70 px-6 py-10 text-center">
+          <p className="text-sm font-semibold text-foreground">No {filterLabels[filter].toLowerCase()}</p>
           <p className="mt-1 text-sm text-muted-foreground">Try another status filter.</p>
         </div>
       ) : (
@@ -169,10 +169,10 @@ export function VendorMenuList({ items }: { items: VendorMenuItem[] }) {
             return (
               <article
                 key={item.id}
-                className="overflow-hidden rounded-2xl border border-black/6 bg-white shadow-[0_14px_40px_-34px_rgba(23,19,16,0.4)]"
+                className="overflow-hidden rounded-2xl border border-black/6 bg-card shadow-[0_14px_40px_-34px_rgba(23,19,16,0.4)]"
               >
                 <div className="flex flex-col sm:flex-row">
-                  <div className="relative h-40 w-full shrink-0 bg-[#f0e5d8] sm:h-auto sm:w-44">
+                  <div className="relative h-40 w-full shrink-0 bg-secondary sm:h-auto sm:w-44">
                     <Image
                       src={item.images[0] || "/images/hero-pizza.jpg"}
                       alt={item.itemName}
@@ -186,7 +186,7 @@ export function VendorMenuList({ items }: { items: VendorMenuItem[] }) {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h2 className="truncate text-lg font-semibold tracking-tight text-ink">
+                          <h2 className="truncate text-lg font-semibold tracking-tight text-foreground">
                             {item.itemName}
                           </h2>
                           <StatusBadge status={item.status} />
@@ -207,7 +207,7 @@ export function VendorMenuList({ items }: { items: VendorMenuItem[] }) {
                       <span>Added {dateFormatter.format(new Date(item.createdAt))}</span>
                     </div>
 
-                    <p className="mt-3 text-xs font-medium text-ink/65">{statusNote(item.status)}</p>
+                    <p className="mt-3 text-xs font-medium text-foreground/65">{statusNote(item.status)}</p>
 
                     <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-black/6 pt-4">
                       {confirming ? (

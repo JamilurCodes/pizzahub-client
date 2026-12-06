@@ -8,7 +8,7 @@ const accentClasses: Record<Accent, string> = {
   brand: "bg-brand/8 text-brand",
   amber: "bg-amber-100 text-amber-700",
   green: "bg-green-100 text-green-700",
-  ink: "bg-black/6 text-ink/70",
+  ink: "bg-black/6 text-foreground/70",
 }
 
 export function StatCard({
@@ -31,7 +31,7 @@ export function StatCard({
           <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
             {label}
           </p>
-          <p className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-ink">{value}</p>
+          <p className="mt-2 text-3xl font-semibold tracking-[-0.04em] text-foreground">{value}</p>
           {hint ? <p className="mt-1 text-xs text-muted-foreground">{hint}</p> : null}
         </div>
         {icon ? (

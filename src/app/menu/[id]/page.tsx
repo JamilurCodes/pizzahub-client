@@ -65,13 +65,13 @@ export default async function MenuDetailsPage({ params }: MenuDetailsPageProps) 
 
   return (
     <div className="mx-auto w-full max-w-370 flex-1 px-5 py-10 sm:px-8 lg:px-10 lg:py-14">
-      <Link href="/menu" className="inline-flex items-center gap-2 text-sm font-semibold text-ink/65 transition-colors hover:text-brand">
+      <Link href="/menu" className="inline-flex items-center gap-2 text-sm font-semibold text-foreground/65 transition-colors hover:text-brand">
         <ArrowLeft className="size-4" /> Back to menu
       </Link>
 
       <div className="mt-7 grid gap-9 lg:grid-cols-[minmax(0,1.2fr)_minmax(340px,0.8fr)] lg:gap-12">
         <div>
-          <div className="relative aspect-5/4 overflow-hidden rounded-3xl bg-[#f0e5d8]">
+          <div className="relative aspect-5/4 overflow-hidden rounded-3xl bg-secondary">
             <Image
               src={item.images[0] || "/images/hero-pizza.jpg"}
               alt={item.itemName}
@@ -83,7 +83,7 @@ export default async function MenuDetailsPage({ params }: MenuDetailsPageProps) 
           {item.images.length > 1 && (
             <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
               {item.images.slice(1).map((image, index) => (
-                <div key={`${image}-${index}`} className="relative aspect-square overflow-hidden rounded-xl bg-[#f0e5d8]">
+                <div key={`${image}-${index}`} className="relative aspect-square overflow-hidden rounded-xl bg-secondary">
                   <Image src={image} alt={`${item.itemName} photo ${index + 2}`} fill sizes="160px" className="object-cover" />
                 </div>
               ))}
@@ -93,29 +93,29 @@ export default async function MenuDetailsPage({ params }: MenuDetailsPageProps) 
 
         <div className="lg:pt-2">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">{item.category}</p>
-          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">{item.itemName}</h1>
+          <h1 className="mt-3 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">{item.itemName}</h1>
           <p className="mt-4 text-2xl font-bold text-brand">{currency.format(item.price)}</p>
           <p className="mt-5 text-base leading-relaxed text-muted-foreground">{item.description}</p>
 
-          <div className="mt-6 space-y-3 rounded-2xl border border-black/6 bg-white p-4">
+          <div className="mt-6 space-y-3 rounded-2xl border border-black/6 bg-card p-4">
             <div className="flex items-start gap-3">
               <Store className="mt-0.5 size-4 shrink-0 text-brand" />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Restaurant</p>
-                <p className="mt-1 text-sm font-semibold text-ink">{item.vendor?.name ?? "Local restaurant"}</p>
+                <p className="mt-1 text-sm font-semibold text-foreground">{item.vendor?.name ?? "Local restaurant"}</p>
               </div>
             </div>
             <div className="flex items-start gap-3">
               <MapPin className="mt-0.5 size-4 shrink-0 text-brand" />
               <div>
                 <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">Location</p>
-                <p className="mt-1 text-sm font-semibold text-ink">{item.location}</p>
+                <p className="mt-1 text-sm font-semibold text-foreground">{item.location}</p>
               </div>
             </div>
           </div>
 
-          <section className="mt-7 rounded-2xl border border-black/8 bg-[#fffaf5] p-5 sm:p-6">
-            <h2 className="text-xl font-semibold tracking-tight text-ink">Place your order</h2>
+          <section className="mt-7 rounded-2xl border border-black/8 bg-card p-5 sm:p-6">
+            <h2 className="text-xl font-semibold tracking-tight text-foreground">Place your order</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Choose a delivery date and tell the restaurant where to bring your order.</p>
 
             {isOwnItem ? (

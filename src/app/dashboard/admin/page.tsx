@@ -41,7 +41,7 @@ export default async function AdminOverviewPage() {
       <div className="space-y-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Admin dashboard</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">Overview</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">Overview</h1>
         </header>
 
         <div className="rounded-2xl border border-red-200 bg-red-50 p-6">
@@ -59,7 +59,7 @@ export default async function AdminOverviewPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Admin dashboard</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">Overview</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">Overview</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
             Moderation queue, marketplace activity and subscription revenue at a glance.
           </p>
@@ -191,7 +191,7 @@ export default async function AdminOverviewPage() {
                 <entry.icon className="size-4" />
               </span>
               <span className="min-w-0">
-                <span className="flex items-center gap-1 text-sm font-semibold text-ink">
+                <span className="flex items-center gap-1 text-sm font-semibold text-foreground">
                   {entry.label}
                   <ArrowRight className="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
                 </span>

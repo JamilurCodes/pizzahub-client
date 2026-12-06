@@ -7,7 +7,7 @@ export default function VendorMenuLoading() {
         <div className="h-4 w-full max-w-xl rounded bg-black/5" />
       </div>
 
-      <div className="h-16 rounded-2xl border border-black/6 bg-white" />
+      <div className="h-16 rounded-2xl border border-black/6 bg-card" />
 
       <div className="flex gap-2">
         {Array.from({ length: 5 }).map((_, index) => (
@@ -17,7 +17,7 @@ export default function VendorMenuLoading() {
 
       <div className="space-y-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="h-44 rounded-2xl border border-black/6 bg-white" />
+          <div key={index} className="h-44 rounded-2xl border border-black/6 bg-card" />
         ))}
       </div>
     </div>

@@ -30,7 +30,7 @@ export function HowItWorks() {
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">
           How PizzaHub works
         </p>
-        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+        <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
           From craving to doorstep in three steps
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -46,14 +46,14 @@ export function HowItWorks() {
 
         {steps.map(({ icon: Icon, title, description }, index) => (
           <Reveal key={title} delay={index * 0.1} className="relative">
-            <div className="flex h-full flex-col items-center rounded-2xl border border-black/6 bg-white px-6 py-8 text-center shadow-[0_18px_45px_-38px_rgba(23,19,16,0.55)]">
+            <div className="flex h-full flex-col items-center rounded-2xl border border-black/6 bg-card px-6 py-8 text-center shadow-[0_18px_45px_-38px_rgba(23,19,16,0.55)]">
               <span className="relative inline-flex size-14 items-center justify-center rounded-2xl bg-brand/8 text-brand">
                 <Icon aria-hidden="true" className="size-6" />
                 <span className="absolute -top-2 -right-2 inline-flex size-6 items-center justify-center rounded-full bg-brand text-xs font-bold text-white">
                   {index + 1}
                 </span>
               </span>
-              <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">{title}</h3>
+              <h3 className="mt-5 text-lg font-semibold tracking-tight text-foreground">{title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{description}</p>
             </div>
           </Reveal>
@@ -81,7 +81,7 @@ export function HowItWorks() {
             </p>
             <Link
               href="/menu"
-              className="group mt-7 inline-flex h-12 items-center gap-2 rounded-xl bg-white px-6 text-sm font-semibold text-brand shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white"
+              className="group mt-7 inline-flex h-12 items-center gap-2 rounded-xl bg-card px-6 text-sm font-semibold text-brand shadow-lg transition-transform duration-200 hover:-translate-y-0.5 focus-visible:outline-3 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
               Explore Pizza Menu
               <ArrowRight

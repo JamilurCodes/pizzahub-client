@@ -2,6 +2,10 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
+/* The theme toggle flips a `dark` class on <html>, so `dark:` utilities
+   follow the class instead of the OS preference. */
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -70,6 +74,40 @@
   --ring: #c63a2e;
 }
 
+/*
+ * Dark theme. Surfaces use the same token names, so most components switch
+ * automatically. `--color-black` powers the app-wide hairline/wash utilities
+ * (`border-black/6`, `bg-black/3`); flipping it keeps them subtle on dark
+ * surfaces instead of invisible. The `.bg-*` palette overrides at the bottom
+ * of this file retune the fixed status colours.
+ */
+.dark {
+  color-scheme: dark;
+
+  --cream: #12100e;
+  --background: #100e0c;
+  --foreground: #f4ece2;
+  --card: #1a1613;
+  --card-foreground: #f4ece2;
+  --popover: #1a1613;
+  --popover-foreground: #f4ece2;
+  --primary: #c63a2e;
+  --primary-foreground: #fffaf5;
+  --secondary: #241e19;
+  --secondary-foreground: #f0e6da;
+  --muted: #241e19;
+  --muted-foreground: #b7a89a;
+  --accent: #2b231d;
+  --accent-foreground: #f0e6da;
+  --destructive: #b3261e;
+  --destructive-foreground: #fffaf5;
+  --border: #2e2620;
+  --input: #3a3028;
+  --ring: #e07a3f;
+
+  --color-black: #f4ece2;
+}
+
 @layer base {
   * {
     border-color: var(--border);
@@ -113,4 +151,77 @@
   .animate-rise-in {
     animation: none;
   }
+}
+
+/* Status and alert colours are fixed palette shades; warm them for dark mode
+   so badges and error panels do not glow against the dark surfaces. */
+.dark .bg-red-50 {
+  background-color: rgb(185 28 28 / 0.14);
+}
+.dark .bg-red-100 {
+  background-color: rgb(185 28 28 / 0.22);
+}
+.dark .border-red-200 {
+  border-color: rgb(248 113 113 / 0.32);
+}
+.dark .text-red-600,
+.dark .text-red-700 {
+  color: #fca5a5;
+}
+.dark .text-red-800,
+.dark .text-red-900 {
+  color: #fecaca;
+}
+.dark .text-red-950 {
+  color: #fee2e2;
+}
+.dark .ring-red-200 {
+  --tw-ring-color: rgb(248 113 113 / 0.32);
+}
+
+.dark .bg-green-50 {
+  background-color: rgb(22 163 74 / 0.12);
+}
+.dark .bg-green-100 {
+  background-color: rgb(22 163 74 / 0.2);
+}
+.dark .border-green-200 {
+  border-color: rgb(74 222 128 / 0.32);
+}
+.dark .text-emerald-700,
+.dark .text-green-700 {
+  color: #86efac;
+}
+.dark .text-green-800,
+.dark .text-green-900 {
+  color: #bbf7d0;
+}
+.dark .text-green-950 {
+  color: #dcfce7;
+}
+.dark .ring-green-200 {
+  --tw-ring-color: rgb(74 222 128 / 0.32);
+}
+
+.dark .bg-amber-50 {
+  background-color: rgb(217 119 6 / 0.12);
+}
+.dark .bg-amber-100 {
+  background-color: rgb(217 119 6 / 0.22);
+}
+.dark .border-amber-200 {
+  border-color: rgb(251 191 36 / 0.32);
+}
+.dark .text-amber-700,
+.dark .text-amber-800 {
+  color: #fcd34d;
+}
+.dark .text-amber-900 {
+  color: #fde68a;
+}
+.dark .text-amber-950 {
+  color: #fef3c7;
+}
+.dark .ring-amber-200 {
+  --tw-ring-color: rgb(251 191 36 / 0.32);
 }

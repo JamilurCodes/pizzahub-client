@@ -88,7 +88,7 @@ export default function SignInPage() {
               <span className="w-full border-t border-black/8" />
             </div>
             <div className="relative flex justify-center">
-              <span className="bg-white px-3 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
+              <span className="bg-card px-3 text-[0.7rem] font-medium uppercase tracking-[0.14em] text-muted-foreground">
                 or sign in with email
               </span>
             </div>

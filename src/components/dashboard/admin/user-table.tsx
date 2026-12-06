@@ -12,9 +12,9 @@ import type { AdminUser } from "@/types/admin"
 import type { DashboardRole } from "@/types/user"
 
 const roleStyles: Record<DashboardRole, string> = {
-  customer: "bg-black/6 text-ink/70",
+  customer: "bg-black/6 text-foreground/70",
   vendor: "bg-brand/8 text-brand",
-  admin: "bg-ink text-white",
+  admin: "bg-foreground text-background",
 }
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" })
@@ -67,7 +67,7 @@ export function AdminUserTable({
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-black/6 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-black/6 bg-card shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <caption className="sr-only">PizzaHub accounts</caption>
@@ -94,7 +94,7 @@ export function AdminUserTable({
                     <div className="flex items-start gap-3">
                       <UserAvatar name={initialsName} image={user.image} className="mt-0.5 size-9" />
                       <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-2 font-semibold text-ink">
+                        <p className="flex flex-wrap items-center gap-2 font-semibold text-foreground">
                           {user.name}
                           {isSelf ? (
                             <span className="rounded-full bg-brand/10 px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-brand">
@@ -104,7 +104,7 @@ export function AdminUserTable({
                         </p>
                         <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                         {user.businessName ? (
-                          <p className="truncate text-xs text-ink/60">{user.businessName}</p>
+                          <p className="truncate text-xs text-foreground/60">{user.businessName}</p>
                         ) : null}
                       </div>
                     </div>
@@ -124,7 +124,7 @@ export function AdminUserTable({
                   <td className="px-4 py-3">
                     {user.role === "vendor" ? (
                       <div>
-                        <p className="font-medium capitalize text-ink">{user.subscriptionPlan}</p>
+                        <p className="font-medium capitalize text-foreground">{user.subscriptionPlan}</p>
                         {user.subscriptionExpiresAt ? (
                           <p className="text-xs text-muted-foreground">
                             until {formatDate(user.subscriptionExpiresAt)}

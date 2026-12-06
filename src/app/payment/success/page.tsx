@@ -26,8 +26,8 @@ export default async function PaymentSuccessPage({
         {role === "vendor" ? (
           <PaymentStatus sessionId={sessionId} />
         ) : (
-          <div className="rounded-2xl border border-black/6 bg-white p-8 text-center shadow-sm">
-            <h1 className="text-2xl font-semibold text-ink">Payment received</h1>
+          <div className="rounded-2xl border border-black/6 bg-card p-8 text-center shadow-sm">
+            <h1 className="text-2xl font-semibold text-foreground">Payment received</h1>
             <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
               Thanks for your payment. Premium subscriptions apply to vendor accounts only, so there
               is nothing else to activate here.

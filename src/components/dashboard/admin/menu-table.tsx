@@ -80,7 +80,7 @@ export function AdminMenuTable({ items }: { items: MenuItem[] }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-2xl border border-black/6 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-black/6 bg-card shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[860px] text-left text-sm">
           <caption className="sr-only">Marketplace menu items</caption>
@@ -104,7 +104,7 @@ export function AdminMenuTable({ items }: { items: MenuItem[] }) {
                 <tr key={item.id} className="border-t border-black/6 align-top">
                   <td className="px-4 py-3">
                     <div className="flex items-start gap-3">
-                      <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-[#f0e5d8]">
+                      <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-secondary">
                         {item.images[0] ? (
                           <Image
                             src={item.images[0]}
@@ -116,7 +116,7 @@ export function AdminMenuTable({ items }: { items: MenuItem[] }) {
                         ) : null}
                       </div>
                       <div className="min-w-0">
-                        <p className="font-semibold text-ink">{item.itemName}</p>
+                        <p className="font-semibold text-foreground">{item.itemName}</p>
                         <p className="text-xs text-brand-orange">{item.category}</p>
                         <p className="truncate text-xs text-muted-foreground">{item.location}</p>
                       </div>
@@ -125,7 +125,7 @@ export function AdminMenuTable({ items }: { items: MenuItem[] }) {
 
                   <td className="px-4 py-3">
                     <div className="min-w-0">
-                      <p className="truncate font-medium text-ink">{vendorName ?? "Unknown vendor"}</p>
+                      <p className="truncate font-medium text-foreground">{vendorName ?? "Unknown vendor"}</p>
                       {item.vendor?.premium ? (
                         <p className="text-xs font-semibold text-brand-orange">Premium</p>
                       ) : (

@@ -64,15 +64,15 @@ export default async function MenuPage({ searchParams }: { searchParams: SearchP
     <section className="mx-auto w-full max-w-370 px-5 py-12 sm:px-8 lg:px-10 lg:py-16">
       <div className="max-w-3xl">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Made by local kitchens</p>
-        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.045em] text-ink sm:text-5xl">Explore the menu</h1>
+        <h1 className="mt-3 text-4xl font-semibold tracking-[-0.045em] text-foreground sm:text-5xl">Explore the menu</h1>
         <p className="mt-4 text-base leading-relaxed text-muted-foreground">
           Find your next favourite. Search by name, narrow the menu by category or location, and sort by price.
         </p>
       </div>
 
-      <form action="/menu" method="GET" className="mt-9 grid gap-3 rounded-2xl border border-black/6 bg-white p-4 shadow-sm md:grid-cols-2 xl:grid-cols-[minmax(220px,1.5fr)_minmax(170px,1fr)_minmax(170px,1fr)_minmax(160px,1fr)_auto] xl:items-end">
+      <form action="/menu" method="GET" className="mt-9 grid gap-3 rounded-2xl border border-black/6 bg-card p-4 shadow-sm md:grid-cols-2 xl:grid-cols-[minmax(220px,1.5fr)_minmax(170px,1fr)_minmax(170px,1fr)_minmax(160px,1fr)_auto] xl:items-end">
         <label className="block">
-          <span className="mb-2 block text-xs font-semibold text-ink/75">Search pizzas</span>
+          <span className="mb-2 block text-xs font-semibold text-foreground/75">Search pizzas</span>
           <span className="relative block">
             <Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
             <input
@@ -86,7 +86,7 @@ export default async function MenuPage({ searchParams }: { searchParams: SearchP
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-xs font-semibold text-ink/75">Category</span>
+          <span className="mb-2 block text-xs font-semibold text-foreground/75">Category</span>
           <select name="category" defaultValue={category} className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:border-brand focus:ring-3 focus:ring-brand/10">
             <option value="">All categories</option>
             {MENU_CATEGORIES.map((option) => <option key={option} value={option}>{option}</option>)}
@@ -94,7 +94,7 @@ export default async function MenuPage({ searchParams }: { searchParams: SearchP
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-xs font-semibold text-ink/75">Location</span>
+          <span className="mb-2 block text-xs font-semibold text-foreground/75">Location</span>
           <input
             type="search"
             name="location"
@@ -105,7 +105,7 @@ export default async function MenuPage({ searchParams }: { searchParams: SearchP
         </label>
 
         <label className="block">
-          <span className="mb-2 block text-xs font-semibold text-ink/75">Sort by</span>
+          <span className="mb-2 block text-xs font-semibold text-foreground/75">Sort by</span>
           <select name="sort" defaultValue={sort} className="h-11 w-full rounded-xl border border-input bg-background px-3 text-sm outline-none focus:border-brand focus:ring-3 focus:ring-brand/10">
             <option value="newest">Recently added</option>
             <option value="price_asc">Price: low to high</option>
@@ -117,13 +117,13 @@ export default async function MenuPage({ searchParams }: { searchParams: SearchP
           <button type="submit" className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-brand px-5 text-sm font-semibold text-white transition hover:bg-brand-dark">
             <SlidersHorizontal className="size-4" /> Apply
           </button>
-          <Link href="/menu" className="inline-flex h-11 items-center justify-center rounded-xl border border-black/10 px-4 text-sm font-semibold text-ink/75 transition hover:bg-black/3">Reset</Link>
+          <Link href="/menu" className="inline-flex h-11 items-center justify-center rounded-xl border border-black/10 px-4 text-sm font-semibold text-foreground/75 transition hover:bg-black/3">Reset</Link>
         </div>
       </form>
 
       <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-muted-foreground">
-          {result ? <><span className="font-semibold text-ink">{result.pagination.total}</span> menu item{result.pagination.total === 1 ? "" : "s"} found</> : "Menu results"}
+          {result ? <><span className="font-semibold text-foreground">{result.pagination.total}</span> menu item{result.pagination.total === 1 ? "" : "s"} found</> : "Menu results"}
         </p>
         {(search || category || location) && (
           <p className="text-xs text-muted-foreground">Filtered results · <Link href="/menu" className="font-semibold text-brand hover:underline">Clear filters</Link></p>
@@ -145,13 +145,13 @@ export default async function MenuPage({ searchParams }: { searchParams: SearchP
           {result.pagination.pages > 1 && (
             <nav aria-label="Menu pagination" className="mt-10 flex items-center justify-center gap-3">
               {page > 1 ? (
-                <Link href={makePageHref(page - 1, filters)} className="rounded-xl border border-black/10 px-4 py-2.5 text-sm font-semibold hover:bg-white">Previous</Link>
+                <Link href={makePageHref(page - 1, filters)} className="rounded-xl border border-black/10 px-4 py-2.5 text-sm font-semibold hover:bg-card">Previous</Link>
               ) : (
                 <span className="rounded-xl border border-black/5 px-4 py-2.5 text-sm text-muted-foreground/50">Previous</span>
               )}
               <span className="text-sm text-muted-foreground">Page {result.pagination.page} of {result.pagination.pages}</span>
               {page < result.pagination.pages ? (
-                <Link href={makePageHref(page + 1, filters)} className="rounded-xl border border-black/10 px-4 py-2.5 text-sm font-semibold hover:bg-white">Next</Link>
+                <Link href={makePageHref(page + 1, filters)} className="rounded-xl border border-black/10 px-4 py-2.5 text-sm font-semibold hover:bg-card">Next</Link>
               ) : (
                 <span className="rounded-xl border border-black/5 px-4 py-2.5 text-sm text-muted-foreground/50">Next</span>
               )}
@@ -159,8 +159,8 @@ export default async function MenuPage({ searchParams }: { searchParams: SearchP
           )}
         </>
       ) : (
-        <div className="mt-5 rounded-2xl border border-dashed border-black/15 bg-white/70 px-6 py-14 text-center">
-          <h2 className="text-lg font-semibold text-ink">No pizzas found</h2>
+        <div className="mt-5 rounded-2xl border border-dashed border-black/15 bg-card/70 px-6 py-14 text-center">
+          <h2 className="text-lg font-semibold text-foreground">No pizzas found</h2>
           <p className="mt-2 text-sm text-muted-foreground">Try another search or clear one of your filters.</p>
           <Link href="/menu" className="mt-4 inline-flex text-sm font-semibold text-brand hover:underline">View the full menu</Link>
         </div>

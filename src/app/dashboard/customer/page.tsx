@@ -33,7 +33,7 @@ export default async function CustomerOverviewPage() {
       <div className="space-y-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Customer dashboard</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">Overview</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">Overview</h1>
         </header>
 
         <div className="rounded-2xl border border-red-200 bg-red-50 p-6">
@@ -61,7 +61,7 @@ export default async function CustomerOverviewPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Customer dashboard</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">Overview</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">Overview</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
             Track your order requests and see what the vendors have confirmed.
           </p>
@@ -125,8 +125,8 @@ export default async function CustomerOverviewPage() {
           <CardContent>
             {recentOrders.length === 0 ? (
               <div className="rounded-xl border border-dashed border-black/12 px-4 py-6 text-center">
-                <ClipboardList className="mx-auto size-6 text-ink/30" />
-                <p className="mt-2 text-sm font-semibold text-ink">No orders yet</p>
+                <ClipboardList className="mx-auto size-6 text-foreground/30" />
+                <p className="mt-2 text-sm font-semibold text-foreground">No orders yet</p>
                 <p className="mt-1 text-xs text-muted-foreground">
                   Your latest requests will show up here.
                 </p>
@@ -139,7 +139,7 @@ export default async function CustomerOverviewPage() {
                     className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-black/6 px-3 py-2.5"
                   >
                     <div className="min-w-0">
-                      <p className="truncate text-sm font-semibold text-ink">{order.itemName}</p>
+                      <p className="truncate text-sm font-semibold text-foreground">{order.itemName}</p>
                       <p className="truncate text-xs text-muted-foreground">
                         {order.vendor?.businessName?.trim() || order.vendor?.name || "Vendor"} ·{" "}
                         {formatOrderDate(order.createdAt)}
@@ -154,7 +154,7 @@ export default async function CustomerOverviewPage() {
             <div className="mt-4 flex items-center justify-between border-t border-black/6 pt-4">
               <p className="text-xs text-muted-foreground">
                 Accepted orders total{" "}
-                <span className="font-semibold text-ink">{formatOrderPrice(totalSpend)}</span>
+                <span className="font-semibold text-foreground">{formatOrderPrice(totalSpend)}</span>
               </p>
               <Link
                 href="/dashboard/customer/orders"

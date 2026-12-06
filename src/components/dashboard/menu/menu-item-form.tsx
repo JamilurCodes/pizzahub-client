@@ -200,14 +200,14 @@ export function MenuItemForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-6">
       {item ? (
-        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-black/6 bg-white px-4 py-3">
+        <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-black/6 bg-card px-4 py-3">
           <StatusBadge status={item.status} />
           <p className="text-sm text-muted-foreground">{statusHelp(item)}</p>
         </div>
       ) : null}
 
       <div className="grid gap-6 lg:grid-cols-[1.15fr_0.85fr]">
-        <div className="rounded-2xl border border-black/6 bg-white p-5 shadow-sm sm:p-6">
+        <div className="rounded-2xl border border-black/6 bg-card p-5 shadow-sm sm:p-6">
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="item-name">Item name</FieldLabel>
@@ -267,7 +267,7 @@ export function MenuItemForm({
                 maxLength={1000}
                 rows={5}
                 placeholder="Describe the dough, toppings and what makes this item special."
-                className="w-full resize-y rounded-xl border border-input bg-white px-3 py-3 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-brand focus:ring-3 focus:ring-brand/10"
+                className="w-full resize-y rounded-xl border border-input bg-card px-3 py-3 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-brand focus:ring-3 focus:ring-brand/10"
                 required
               />
               <FieldDescription>10–1000 characters.</FieldDescription>
@@ -289,15 +289,15 @@ export function MenuItemForm({
           </FieldGroup>
         </div>
 
-        <div className="rounded-2xl border border-black/6 bg-white p-5 shadow-sm sm:p-6">
+        <div className="rounded-2xl border border-black/6 bg-card p-5 shadow-sm sm:p-6">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <h2 className="text-base font-semibold text-ink">Item photos</h2>
+              <h2 className="text-base font-semibold text-foreground">Item photos</h2>
               <p className="mt-1 text-sm text-muted-foreground">
                 Upload up to {MAX_IMAGES} images. The first image is used on menu cards.
               </p>
             </div>
-            <span className="rounded-full bg-black/6 px-2 py-1 text-xs font-semibold text-ink/60">
+            <span className="rounded-full bg-black/6 px-2 py-1 text-xs font-semibold text-foreground/60">
               {images.length}/{MAX_IMAGES}
             </span>
           </div>
@@ -306,7 +306,7 @@ export function MenuItemForm({
             {images.map((image, index) => (
               <div
                 key={`${image}-${index}`}
-                className="group relative aspect-4/3 overflow-hidden rounded-xl border border-black/6 bg-[#f0e5d8]"
+                className="group relative aspect-4/3 overflow-hidden rounded-xl border border-black/6 bg-secondary"
               >
                 <Image
                   src={image}
@@ -316,7 +316,7 @@ export function MenuItemForm({
                   className="object-cover"
                 />
                 {index === 0 ? (
-                  <span className="absolute left-2 top-2 rounded-full bg-white/95 px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-brand shadow-sm">
+                  <span className="absolute left-2 top-2 rounded-full bg-card/95 px-2 py-0.5 text-[0.62rem] font-bold uppercase tracking-[0.1em] text-brand shadow-sm">
                     Cover
                   </span>
                 ) : null}
@@ -324,7 +324,7 @@ export function MenuItemForm({
                   type="button"
                   onClick={() => setImages((current) => current.filter((_, imageIndex) => imageIndex !== index))}
                   aria-label={`Remove photo ${index + 1}`}
-                  className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-full bg-black/65 text-white transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-white"
+                  className="absolute right-2 top-2 inline-flex size-7 items-center justify-center rounded-full bg-ink/70 text-white transition-colors hover:bg-ink/85 focus-visible:outline-2 focus-visible:outline-white"
                 >
                   <X className="size-3.5" />
                 </button>

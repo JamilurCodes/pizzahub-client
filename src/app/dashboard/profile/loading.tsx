@@ -8,8 +8,8 @@ export default function ProfileLoading() {
       </div>
 
       <div className="grid gap-5 lg:grid-cols-[minmax(0,1fr)_320px]">
-        <div className="h-96 rounded-2xl border border-black/6 bg-white" />
-        <div className="h-64 rounded-2xl border border-black/6 bg-white" />
+        <div className="h-96 rounded-2xl border border-black/6 bg-card" />
+        <div className="h-64 rounded-2xl border border-black/6 bg-card" />
       </div>
     </div>
   )

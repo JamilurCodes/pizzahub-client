@@ -5,6 +5,7 @@ import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { ArrowRight, LayoutDashboard, LogOut, Menu, UserRound, X } from "lucide-react"
 import { Logo } from "@/components/logo"
+import { ThemeToggle } from "@/components/theme-toggle"
 import { UserAvatar } from "@/components/user-avatar"
 import { UserMenu } from "@/components/user-menu"
 import { toast } from "@/components/ui/toast"
@@ -75,7 +76,7 @@ export function SiteHeader() {
   return (
     <header
       className={cn(
-        "sticky top-0 z-50 border-b border-black/6 bg-white/95 backdrop-blur-md transition-shadow duration-300",
+        "sticky top-0 z-50 border-b border-black/6 bg-card/95 backdrop-blur-md transition-shadow duration-300",
         scrolled && "shadow-[0_10px_30px_-18px_rgba(23,19,16,0.45)]",
       )}
     >
@@ -98,8 +99,8 @@ export function SiteHeader() {
                 href={link.href}
                 aria-current={active ? "page" : undefined}
                 className={cn(
-                  "relative py-2 text-[0.95rem] font-medium text-ink/70 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:text-ink hover:after:scale-x-100",
-                  active && "text-ink after:scale-x-100",
+                  "relative py-2 text-[0.95rem] font-medium text-foreground/70 transition-colors after:absolute after:inset-x-0 after:-bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-brand after:transition-transform after:duration-300 hover:text-foreground hover:after:scale-x-100",
+                  active && "text-foreground after:scale-x-100",
                 )}
               >
                 {link.label}
@@ -109,6 +110,8 @@ export function SiteHeader() {
         </nav>
 
         <div className="ml-auto flex items-center gap-2 sm:gap-4 lg:gap-6">
+          <ThemeToggle className="size-10 sm:size-11" />
+
           {user ? (
             <UserMenu
               name={user.name}
@@ -120,7 +123,7 @@ export function SiteHeader() {
             <>
               <Link
                 href="/sign-in"
-                className="hidden rounded-md py-2 text-[0.95rem] font-medium text-ink/75 outline-none transition-colors hover:text-ink focus-visible:ring-3 focus-visible:ring-ring/40 sm:inline-flex"
+                className="hidden rounded-md py-2 text-[0.95rem] font-medium text-foreground/75 outline-none transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/40 sm:inline-flex"
               >
                 Sign in
               </Link>
@@ -143,7 +146,7 @@ export function SiteHeader() {
             aria-label={menuOpen ? "Close menu" : "Open menu"}
             aria-expanded={menuOpen}
             aria-controls="mobile-navigation"
-            className="inline-flex size-11 items-center justify-center rounded-xl border border-black/10 bg-white text-ink outline-none transition-colors hover:bg-black/4 focus-visible:ring-3 focus-visible:ring-ring/40 lg:hidden"
+            className="inline-flex size-11 items-center justify-center rounded-xl border border-black/10 bg-card text-foreground outline-none transition-colors hover:bg-black/4 focus-visible:ring-3 focus-visible:ring-ring/40 lg:hidden"
           >
             {menuOpen ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>
@@ -153,7 +156,7 @@ export function SiteHeader() {
       {menuOpen && (
         <div
           id="mobile-navigation"
-          className="animate-in border-t border-black/6 bg-white fade-in slide-in-from-top-2 duration-200 lg:hidden"
+          className="animate-in border-t border-black/6 bg-card fade-in slide-in-from-top-2 duration-200 lg:hidden"
         >
           <nav aria-label="Mobile navigation" className="mx-auto max-w-370 px-5 py-4 sm:px-8">
             <ul className="flex flex-col">
@@ -167,7 +170,7 @@ export function SiteHeader() {
                       onClick={() => setMenuOpenPath(null)}
                       aria-current={active ? "page" : undefined}
                       className={cn(
-                        "flex items-center justify-between border-b border-black/6 py-3.5 text-base font-medium text-ink/75 transition-colors hover:text-ink",
+                        "flex items-center justify-between border-b border-black/6 py-3.5 text-base font-medium text-foreground/75 transition-colors hover:text-foreground",
                         active && "text-brand",
                       )}
                     >
@@ -184,7 +187,7 @@ export function SiteHeader() {
                 <div className="mb-1 flex items-center gap-3 rounded-xl bg-black/3 p-3">
                   <UserAvatar name={user.name} image={user.image} className="size-10" />
                   <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-ink">{user.name}</p>
+                    <p className="truncate text-sm font-semibold text-foreground">{user.name}</p>
                     <p className="truncate text-xs text-muted-foreground">{user.email}</p>
                   </div>
                 </div>
@@ -192,7 +195,7 @@ export function SiteHeader() {
                 <Link
                   href="/dashboard"
                   onClick={() => setMenuOpenPath(null)}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/10 text-sm font-semibold text-ink transition-colors hover:bg-black/4"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/10 text-sm font-semibold text-foreground transition-colors hover:bg-black/4"
                 >
                   <LayoutDashboard className="size-4" />
                   Dashboard
@@ -201,7 +204,7 @@ export function SiteHeader() {
                 <Link
                   href="/dashboard/profile"
                   onClick={() => setMenuOpenPath(null)}
-                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/10 text-sm font-semibold text-ink transition-colors hover:bg-black/4"
+                  className="inline-flex h-12 items-center justify-center gap-2 rounded-xl border border-black/10 text-sm font-semibold text-foreground transition-colors hover:bg-black/4"
                 >
                   <UserRound className="size-4" />
                   Profile settings
@@ -230,7 +233,7 @@ export function SiteHeader() {
                 <Link
                   href="/sign-in"
                   onClick={() => setMenuOpenPath(null)}
-                  className="inline-flex h-12 items-center justify-center rounded-xl border border-black/10 text-sm font-semibold text-ink transition-colors hover:bg-black/4"
+                  className="inline-flex h-12 items-center justify-center rounded-xl border border-black/10 text-sm font-semibold text-foreground transition-colors hover:bg-black/4"
                 >
                   Sign in
                 </Link>

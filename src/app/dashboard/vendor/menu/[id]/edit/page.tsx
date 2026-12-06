@@ -54,12 +54,12 @@ export default async function EditMenuItemPage({
       <header>
         <Link
           href="/dashboard/vendor/menu"
-          className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink/60 transition-colors hover:text-brand"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-foreground/60 transition-colors hover:text-brand"
         >
           <ArrowLeft className="size-3.5" />
           Back to my menu
         </Link>
-        <h1 className="mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">
+        <h1 className="mt-3 flex items-center gap-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
           <Pencil className="size-6 text-brand" />
           Edit {item.itemName}
         </h1>

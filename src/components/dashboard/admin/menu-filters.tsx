@@ -38,7 +38,7 @@ export function AdminMenuFilters({ search, status }: { search: string; status: s
   }
 
   return (
-    <div className="flex flex-col gap-3 rounded-2xl border border-black/6 bg-white p-3 shadow-sm sm:flex-row sm:items-center">
+    <div className="flex flex-col gap-3 rounded-2xl border border-black/6 bg-card p-3 shadow-sm sm:flex-row sm:items-center">
       <form onSubmit={handleSubmit} className="flex flex-1 items-center gap-2" role="search">
         <label htmlFor="admin-menu-search" className="sr-only">
           Search menu items

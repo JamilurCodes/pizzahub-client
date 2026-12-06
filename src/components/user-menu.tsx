@@ -67,7 +67,7 @@ export function UserMenu({ name, email, image, role }: UserMenuProps) {
         onClick={() => setOpen((value) => !value)}
         aria-haspopup="menu"
         aria-expanded={open}
-        className="flex items-center gap-2 rounded-xl border border-black/10 bg-white py-1.5 pr-2.5 pl-1.5 text-sm font-medium text-ink outline-none transition-colors hover:bg-black/3 focus-visible:ring-3 focus-visible:ring-ring/40"
+        className="flex items-center gap-2 rounded-xl border border-black/10 bg-card py-1.5 pr-2.5 pl-1.5 text-sm font-medium text-foreground outline-none transition-colors hover:bg-black/3 focus-visible:ring-3 focus-visible:ring-ring/40"
       >
         <UserAvatar name={name} image={image} />
         <span className="max-w-28 truncate">{name.split(" ")[0]}</span>
@@ -79,12 +79,12 @@ export function UserMenu({ name, email, image, role }: UserMenuProps) {
       {open && (
         <div
           role="menu"
-          className="absolute top-[calc(100%+0.6rem)] right-0 w-64 overflow-hidden rounded-2xl border border-black/6 bg-white p-1.5 shadow-[0_24px_60px_-24px_rgba(23,19,16,0.4)]"
+          className="absolute top-[calc(100%+0.6rem)] right-0 w-64 overflow-hidden rounded-2xl border border-black/6 bg-card p-1.5 shadow-[0_24px_60px_-24px_rgba(23,19,16,0.4)]"
         >
           <div className="flex items-center gap-3 px-2.5 py-2.5">
             <UserAvatar name={name} image={image} className="size-10" />
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-ink">{name}</p>
+              <p className="truncate text-sm font-semibold text-foreground">{name}</p>
               <p className="truncate text-xs text-muted-foreground">{email}</p>
               <p className="mt-0.5 text-[0.65rem] font-semibold uppercase tracking-[0.12em] text-brand">
                 {roleLabel(role)}
@@ -98,7 +98,7 @@ export function UserMenu({ name, email, image, role }: UserMenuProps) {
             href="/dashboard"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-black/3 hover:text-ink"
+            className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-black/3 hover:text-foreground"
           >
             <LayoutDashboard className="size-4" />
             Dashboard
@@ -108,7 +108,7 @@ export function UserMenu({ name, email, image, role }: UserMenuProps) {
             href="/dashboard/profile"
             role="menuitem"
             onClick={() => setOpen(false)}
-            className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-black/3 hover:text-ink"
+            className="flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-black/3 hover:text-foreground"
           >
             <UserRound className="size-4" />
             Profile settings
@@ -119,7 +119,7 @@ export function UserMenu({ name, email, image, role }: UserMenuProps) {
             role="menuitem"
             onClick={onSignOut}
             disabled={signingOut}
-            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-ink/80 transition-colors hover:bg-brand/6 hover:text-brand disabled:opacity-60"
+            className="flex w-full items-center gap-2.5 rounded-xl px-2.5 py-2 text-sm font-medium text-foreground/80 transition-colors hover:bg-brand/6 hover:text-brand disabled:opacity-60"
           >
             <LogOut className="size-4" />
             {signingOut ? "Signing out…" : "Sign out"}

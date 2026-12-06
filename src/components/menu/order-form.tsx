@@ -110,18 +110,18 @@ export function OrderForm({ itemId }: OrderFormProps) {
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       <label className="block">
-        <span className="mb-2 block text-sm font-semibold text-ink">Delivery date *</span>
+        <span className="mb-2 block text-sm font-semibold text-foreground">Delivery date *</span>
         <input
           type="date"
           name="deliveryDate"
           min={minimumDate}
           required
-          className="h-12 w-full rounded-xl border border-input bg-white px-3 text-sm outline-none focus:border-brand focus:ring-3 focus:ring-brand/10"
+          className="h-12 w-full rounded-xl border border-input bg-card px-3 text-sm outline-none focus:border-brand focus:ring-3 focus:ring-brand/10"
         />
       </label>
 
       <label className="block">
-        <span className="mb-2 block text-sm font-semibold text-ink">Delivery address *</span>
+        <span className="mb-2 block text-sm font-semibold text-foreground">Delivery address *</span>
         <textarea
           name="deliveryAddress"
           required
@@ -129,18 +129,18 @@ export function OrderForm({ itemId }: OrderFormProps) {
           maxLength={300}
           rows={3}
           placeholder="House, road, area, city..."
-          className="w-full resize-y rounded-xl border border-input bg-white px-3 py-3 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-brand focus:ring-3 focus:ring-brand/10"
+          className="w-full resize-y rounded-xl border border-input bg-card px-3 py-3 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-brand focus:ring-3 focus:ring-brand/10"
         />
       </label>
 
       <label className="block">
-        <span className="mb-2 block text-sm font-semibold text-ink">Additional instructions <span className="font-normal text-muted-foreground">(optional)</span></span>
+        <span className="mb-2 block text-sm font-semibold text-foreground">Additional instructions <span className="font-normal text-muted-foreground">(optional)</span></span>
         <textarea
           name="message"
           maxLength={500}
           rows={2}
           placeholder="Any delivery notes or special instructions?"
-          className="w-full resize-y rounded-xl border border-input bg-white px-3 py-3 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-brand focus:ring-3 focus:ring-brand/10"
+          className="w-full resize-y rounded-xl border border-input bg-card px-3 py-3 text-sm outline-none placeholder:text-muted-foreground/70 focus:border-brand focus:ring-3 focus:ring-brand/10"
         />
       </label>
 

@@ -192,7 +192,7 @@ export function ProfileForm({
             <UserAvatar name={previewName} image={imageUrl || null} className="size-16 text-lg" />
 
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold text-ink">Profile photo</p>
+              <p className="text-sm font-semibold text-foreground">Profile photo</p>
               <p className="mt-0.5 text-xs leading-relaxed text-muted-foreground">
                 {canUpload
                   ? "Upload a square photo up to 5 MB, or paste an image URL."
@@ -317,7 +317,7 @@ export function ProfileForm({
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 Email
               </p>
-              <p className="truncate font-medium text-ink">{email}</p>
+              <p className="truncate font-medium text-foreground">{email}</p>
             </div>
           </div>
 
@@ -327,7 +327,7 @@ export function ProfileForm({
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 Role
               </p>
-              <p className="font-medium text-ink">{roleLabels[role]}</p>
+              <p className="font-medium text-foreground">{roleLabels[role]}</p>
             </div>
           </div>
 
@@ -338,7 +338,7 @@ export function ProfileForm({
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                   Plan
                 </p>
-                <p className="font-medium capitalize text-ink">{plan}</p>
+                <p className="font-medium capitalize text-foreground">{plan}</p>
                 {plan === "premium" ? (
                   <p className="text-xs text-muted-foreground">
                     Renews until {formatDate(planExpiresAt)}
@@ -356,7 +356,7 @@ export function ProfileForm({
               <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                 Member since
               </p>
-              <p className="font-medium text-ink">{formatDate(memberSince)}</p>
+              <p className="font-medium text-foreground">{formatDate(memberSince)}</p>
             </div>
           </div>
 

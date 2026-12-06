@@ -43,7 +43,7 @@ export default async function VendorOverviewPage() {
       <div className="space-y-6">
         <header>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Vendor dashboard</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">Overview</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">Overview</h1>
         </header>
 
         <div className="rounded-2xl border border-red-200 bg-red-50 p-6">
@@ -73,7 +73,7 @@ export default async function VendorOverviewPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Vendor dashboard</p>
-          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">Overview</h1>
+          <h1 className="mt-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">Overview</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-muted-foreground">
             Track your menu, the orders waiting for a response, and your current subscription.
           </p>
@@ -149,7 +149,7 @@ export default async function VendorOverviewPage() {
             </CardHeader>
             <CardContent>
               <div className="flex items-baseline justify-between gap-3">
-                <p className="text-2xl font-semibold tracking-[-0.03em] text-ink">
+                <p className="text-2xl font-semibold tracking-[-0.03em] text-foreground">
                   {isPremium ? "Premium" : "Free plan"}
                 </p>
                 <span className="rounded-full bg-brand/8 px-2.5 py-1 text-[0.68rem] font-bold uppercase tracking-[0.14em] text-brand">
@@ -188,7 +188,7 @@ export default async function VendorOverviewPage() {
             <CardContent className="space-y-2">
               <Link
                 href="/dashboard/vendor/menu"
-                className="flex items-center justify-between rounded-xl border border-black/6 px-3 py-3 text-sm font-semibold text-ink transition-colors hover:bg-black/3"
+                className="flex items-center justify-between rounded-xl border border-black/6 px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-black/3"
               >
                 <span className="inline-flex items-center gap-2">
                   <UtensilsCrossed className="size-4 text-brand" />
@@ -198,7 +198,7 @@ export default async function VendorOverviewPage() {
               </Link>
               <Link
                 href="/dashboard/vendor/orders"
-                className="flex items-center justify-between rounded-xl border border-black/6 px-3 py-3 text-sm font-semibold text-ink transition-colors hover:bg-black/3"
+                className="flex items-center justify-between rounded-xl border border-black/6 px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-black/3"
               >
                 <span className="inline-flex items-center gap-2">
                   <ClipboardList className="size-4 text-brand" />
@@ -208,7 +208,7 @@ export default async function VendorOverviewPage() {
               </Link>
               <Link
                 href="/dashboard/vendor/subscription"
-                className="flex items-center justify-between rounded-xl border border-black/6 px-3 py-3 text-sm font-semibold text-ink transition-colors hover:bg-black/3"
+                className="flex items-center justify-between rounded-xl border border-black/6 px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-black/3"
               >
                 <span className="inline-flex items-center gap-2">
                   <Crown className="size-4 text-brand" />

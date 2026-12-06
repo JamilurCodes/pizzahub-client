@@ -34,7 +34,7 @@ export function Logo({ className, markClassName, wordmarkClassName }: LogoProps)
       </svg>
       <span
         className={cn(
-          "text-[1.55rem] font-semibold tracking-[-0.035em] text-ink lg:text-[1.7rem]",
+          "text-[1.55rem] font-semibold tracking-[-0.035em] text-foreground lg:text-[1.7rem]",
           wordmarkClassName,
         )}
       >

@@ -21,7 +21,7 @@ export async function FeaturedMenu() {
           <p className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">
             <Flame className="size-4" /> From our local kitchens
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
             Pizzas worth gathering for
           </h2>
           <p className="mt-3 max-w-xl text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -46,8 +46,8 @@ export async function FeaturedMenu() {
         </div>
       ) : (
         <Reveal className="mt-9">
-          <div className="rounded-2xl border border-dashed border-black/15 bg-white/70 px-6 py-12 text-center">
-            <p className="font-semibold text-ink">The menu is getting ready</p>
+          <div className="rounded-2xl border border-dashed border-black/15 bg-card/70 px-6 py-12 text-center">
+            <p className="font-semibold text-foreground">The menu is getting ready</p>
             <p className="mt-2 text-sm text-muted-foreground">
               Approved pizzas from local restaurants will appear here soon.
             </p>

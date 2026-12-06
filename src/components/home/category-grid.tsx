@@ -35,13 +35,13 @@ const categoryMeta: Record<
 
 export function CategoryGrid() {
   return (
-    <section className="border-y border-black/6 bg-white">
+    <section className="border-y border-black/6 bg-card">
       <div className="mx-auto w-full max-w-370 px-5 py-20 sm:px-8 lg:px-10 lg:py-24">
         <Reveal className="max-w-2xl">
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">
             Find your flavour
           </p>
-          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-ink sm:text-4xl">
+          <h2 className="mt-3 text-3xl font-semibold tracking-[-0.04em] text-foreground sm:text-4xl">
             Explore by category
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
@@ -58,7 +58,7 @@ export function CategoryGrid() {
               <Reveal key={category} delay={index * 0.05}>
                 <Link
                   href={`/menu?category=${encodeURIComponent(category)}`}
-                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-black/6 bg-cream/60 p-6 outline-none transition-all duration-200 hover:-translate-y-1 hover:border-brand/25 hover:bg-white hover:shadow-[0_24px_50px_-34px_rgba(23,19,16,0.5)] focus-visible:ring-3 focus-visible:ring-ring/40"
+                  className="group relative flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-black/6 bg-cream/60 p-6 outline-none transition-all duration-200 hover:-translate-y-1 hover:border-brand/25 hover:bg-card hover:shadow-[0_24px_50px_-34px_rgba(23,19,16,0.5)] focus-visible:ring-3 focus-visible:ring-ring/40"
                 >
                   <span
                     aria-hidden="true"
@@ -69,7 +69,7 @@ export function CategoryGrid() {
                     <span className="inline-flex size-12 items-center justify-center rounded-xl bg-brand/10 text-brand">
                       <Icon aria-hidden="true" className="size-6" />
                     </span>
-                    <h3 className="mt-5 text-lg font-semibold tracking-tight text-ink">
+                    <h3 className="mt-5 text-lg font-semibold tracking-tight text-foreground">
                       {category}
                     </h3>
                     <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{blurb}</p>

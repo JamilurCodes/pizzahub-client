@@ -13,10 +13,10 @@ export function MenuCard({ item }: { item: MenuItem }) {
   const image = item.images[0] || "/images/hero-pizza.jpg";
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/6 bg-white shadow-[0_12px_36px_-28px_rgba(23,19,16,0.45)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_20px_45px_-28px_rgba(23,19,16,0.4)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/6 bg-card shadow-[0_12px_36px_-28px_rgba(23,19,16,0.45)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_20px_45px_-28px_rgba(23,19,16,0.4)]">
       <Link
         href={`/menu/${item.id}`}
-        className="relative block aspect-4/3 overflow-hidden bg-[#f0e5d8] focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brand"
+        className="relative block aspect-4/3 overflow-hidden bg-secondary focus-visible:outline-3 focus-visible:outline-offset-[-3px] focus-visible:outline-brand"
         aria-label={`View ${item.itemName} details`}
       >
         <Image
@@ -27,7 +27,7 @@ export function MenuCard({ item }: { item: MenuItem }) {
           className="object-cover transition-transform duration-500 group-hover:scale-105"
         />
         {item.vendor?.premium && (
-          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-brand shadow-sm backdrop-blur">
+          <span className="absolute left-3 top-3 inline-flex items-center gap-1 rounded-full bg-card/95 px-3 py-1 text-xs font-semibold text-brand shadow-sm backdrop-blur">
             <Sparkles className="size-3.5" /> Premium
           </span>
         )}
@@ -39,7 +39,7 @@ export function MenuCard({ item }: { item: MenuItem }) {
             <p className="text-xs font-semibold uppercase tracking-[0.13em] text-brand-orange">
               {item.category}
             </p>
-            <h3 className="mt-2 line-clamp-1 text-lg font-semibold tracking-tight text-ink">
+            <h3 className="mt-2 line-clamp-1 text-lg font-semibold tracking-tight text-foreground">
               {item.itemName}
             </h3>
           </div>
@@ -54,7 +54,7 @@ export function MenuCard({ item }: { item: MenuItem }) {
 
         <div className="mt-4 flex items-center justify-between gap-3 border-t border-black/6 pt-4">
           <div className="min-w-0">
-            <p className="truncate text-sm font-medium text-ink">
+            <p className="truncate text-sm font-medium text-foreground">
               {item.vendor?.name ?? "Local restaurant"}
             </p>
             <p className="mt-1 flex items-center gap-1 truncate text-xs text-muted-foreground">

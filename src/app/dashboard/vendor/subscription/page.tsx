@@ -42,7 +42,7 @@ export default async function VendorSubscriptionPage() {
     <div className="space-y-6">
       <header>
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Vendor dashboard</p>
-        <h1 className="mt-2 flex items-center gap-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">
+        <h1 className="mt-2 flex items-center gap-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
           <Crown className="size-7 text-brand" />
           Subscription
         </h1>
@@ -62,13 +62,13 @@ export default async function VendorSubscriptionPage() {
       {subscription ? (
         <div className="grid gap-5 lg:grid-cols-[1fr_320px]">
           <div className="space-y-5">
-            <div className="rounded-2xl border border-black/6 bg-white p-5 shadow-sm sm:p-6">
+            <div className="rounded-2xl border border-black/6 bg-card p-5 shadow-sm sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                     Current plan
                   </p>
-                  <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-ink">
+                  <p className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-foreground">
                     {subscription.plan === "premium" ? "Premium" : "Free"}
                   </p>
                 </div>
@@ -88,10 +88,10 @@ export default async function VendorSubscriptionPage() {
               </p>
 
               {overview ? (
-                <div className="mt-4 rounded-xl bg-black/3 px-3 py-2 text-sm text-ink/80">
-                  <span className="font-semibold text-ink">{overview.activeItems}</span> active item
+                <div className="mt-4 rounded-xl bg-black/3 px-3 py-2 text-sm text-foreground/80">
+                  <span className="font-semibold text-foreground">{overview.activeItems}</span> active item
                   {overview.activeItems === 1 ? "" : "s"} ·{" "}
-                  <span className="font-semibold text-ink">{overview.totalItems}</span> total item
+                  <span className="font-semibold text-foreground">{overview.totalItems}</span> total item
                   {overview.totalItems === 1 ? "" : "s"}
                 </div>
               ) : null}
@@ -101,21 +101,21 @@ export default async function VendorSubscriptionPage() {
           </div>
 
           <aside className="space-y-4">
-            <div className="rounded-2xl border border-black/6 bg-white p-5 shadow-sm">
-              <h2 className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <div className="rounded-2xl border border-black/6 bg-card p-5 shadow-sm">
+              <h2 className="flex items-center gap-2 text-sm font-semibold text-foreground">
                 <ShieldCheck className="size-4 text-brand" />
                 Plan comparison
               </h2>
               <dl className="mt-3 space-y-3 text-sm">
                 <div>
-                  <dt className="font-semibold text-ink">Free</dt>
+                  <dt className="font-semibold text-foreground">Free</dt>
                   <dd className="text-muted-foreground">
                     Three approved items can be active at the same time. Additional items stay
                     pending or inactive.
                   </dd>
                 </div>
                 <div>
-                  <dt className="font-semibold text-ink">Premium</dt>
+                  <dt className="font-semibold text-foreground">Premium</dt>
                   <dd className="text-muted-foreground">
                     Unlimited active items for 30 days, a Premium badge and featured placement.
                   </dd>
@@ -125,7 +125,7 @@ export default async function VendorSubscriptionPage() {
 
             <Link
               href="/dashboard/vendor/menu"
-              className="flex items-center justify-between rounded-2xl border border-black/6 bg-white px-4 py-3 text-sm font-semibold text-ink shadow-sm transition-colors hover:bg-black/3"
+              className="flex items-center justify-between rounded-2xl border border-black/6 bg-card px-4 py-3 text-sm font-semibold text-foreground shadow-sm transition-colors hover:bg-black/3"
             >
               Manage my menu
               <ArrowRight className="size-4 text-muted-foreground" />

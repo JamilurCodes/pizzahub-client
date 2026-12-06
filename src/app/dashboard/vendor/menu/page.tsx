@@ -41,7 +41,7 @@ export default async function VendorMenuPage() {
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-brand-orange">Vendor dashboard</p>
-          <h1 className="mt-2 flex items-center gap-2 text-3xl font-semibold tracking-[-0.045em] text-ink sm:text-4xl">
+          <h1 className="mt-2 flex items-center gap-2 text-3xl font-semibold tracking-[-0.045em] text-foreground sm:text-4xl">
             <UtensilsCrossed className="size-7 text-brand" />
             My menu
           </h1>

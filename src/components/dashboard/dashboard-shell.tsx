@@ -90,11 +90,11 @@ export function DashboardShell({
   return (
     <div className="mx-auto flex w-full max-w-370 flex-1 flex-col gap-6 px-5 py-8 sm:px-8 lg:flex-row lg:gap-10 lg:px-10 lg:py-12">
       <aside className="lg:w-64 lg:shrink-0">
-        <div className="rounded-2xl border border-black/6 bg-white p-4 shadow-sm lg:sticky lg:top-28">
+        <div className="rounded-2xl border border-black/6 bg-card p-4 shadow-sm lg:sticky lg:top-28">
           <div className="flex items-center gap-3">
             <UserAvatar name={displayName} image={user.image} className="size-10" />
             <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-ink">{displayName}</p>
+              <p className="truncate text-sm font-semibold text-foreground">{displayName}</p>
               <p className="truncate text-xs text-muted-foreground">{user.email}</p>
             </div>
           </div>
@@ -119,7 +119,7 @@ export function DashboardShell({
                     "inline-flex shrink-0 items-center gap-2 rounded-xl px-3 py-2.5 text-sm font-medium transition-colors",
                     active
                       ? "bg-brand text-white shadow-[0_8px_18px_-12px_rgba(198,58,46,0.9)]"
-                      : "text-ink/70 hover:bg-black/4 hover:text-ink",
+                      : "text-foreground/70 hover:bg-black/4 hover:text-foreground",
                   )}
                 >
                   <item.icon className="size-4" />
@@ -131,7 +131,7 @@ export function DashboardShell({
 
           <Link
             href="/menu"
-            className="mt-4 inline-flex items-center gap-2 border-t border-black/6 pt-4 text-xs font-semibold text-ink/60 transition-colors hover:text-brand"
+            className="mt-4 inline-flex items-center gap-2 border-t border-black/6 pt-4 text-xs font-semibold text-foreground/60 transition-colors hover:text-brand"
           >
             <ArrowLeft className="size-3.5" />
             Back to storefront

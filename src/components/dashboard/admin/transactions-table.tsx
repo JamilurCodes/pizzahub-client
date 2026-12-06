@@ -15,7 +15,7 @@ const dateFormatter = new Intl.DateTimeFormat("en-US", {
 
 export function AdminTransactionsTable({ transactions }: { transactions: AdminTransaction[] }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-black/6 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-2xl border border-black/6 bg-card shadow-sm">
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
           <caption className="sr-only">Premium subscription payments</caption>
@@ -39,12 +39,12 @@ export function AdminTransactionsTable({ transactions }: { transactions: AdminTr
               return (
                 <tr key={transaction.id} className="border-t border-black/6 align-top">
                   <td className="px-4 py-3">
-                    <p className="font-semibold text-ink">{vendorName}</p>
+                    <p className="font-semibold text-foreground">{vendorName}</p>
                     {transaction.vendor ? (
                       <p className="text-xs text-muted-foreground">{transaction.vendor.name}</p>
                     ) : null}
                   </td>
-                  <td className="px-4 py-3 capitalize text-ink/80">{transaction.plan}</td>
+                  <td className="px-4 py-3 capitalize text-foreground/80">{transaction.plan}</td>
                   <td className="px-4 py-3 font-semibold text-brand">
                     {formatOrderPrice(transaction.amount)}
                   </td>
@@ -62,7 +62,7 @@ export function AdminTransactionsTable({ transactions }: { transactions: AdminTr
                     {dateFormatter.format(new Date(transaction.createdAt))}
                   </td>
                   <td className="px-4 py-3">
-                    <span className="font-mono text-xs text-ink/60">
+                    <span className="font-mono text-xs text-foreground/60">
                       {transaction.stripeSessionId.slice(0, 18)}…
                     </span>
                   </td>

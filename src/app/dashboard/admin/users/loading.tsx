@@ -7,9 +7,9 @@ export default function AdminUsersLoading() {
         <div className="h-4 w-full max-w-2xl rounded bg-black/5" />
       </div>
 
-      <div className="h-16 rounded-2xl border border-black/6 bg-white" />
+      <div className="h-16 rounded-2xl border border-black/6 bg-card" />
       <div className="h-8 w-40 rounded bg-black/5" />
-      <div className="h-80 rounded-2xl border border-black/6 bg-white" />
+      <div className="h-80 rounded-2xl border border-black/6 bg-card" />
     </div>
   )
 }

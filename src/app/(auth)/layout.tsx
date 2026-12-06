@@ -19,7 +19,7 @@ export default function AuthLayout({ children }: { children: ReactNode }) {
           sizes="(min-width: 1024px) 50vw, 100vw"
           className="object-cover object-[70%_center]"
         />
-        <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/45 to-black/30" />
+        <div className="absolute inset-0 bg-linear-to-t from-ink/90 via-ink/45 to-ink/30" />
         <div className="relative flex h-full flex-col justify-between p-10 xl:p-14">
           <Link
             href="/"

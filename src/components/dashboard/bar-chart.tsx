@@ -6,7 +6,7 @@ type BarDatum = {
   hint?: string
 }
 
-const barColours = ["bg-brand", "bg-brand-orange", "bg-green-600", "bg-ink/60"]
+const barColours = ["bg-brand", "bg-brand-orange", "bg-green-600", "bg-foreground/60"]
 
 export function DashboardBarChart({
   title,
@@ -33,9 +33,9 @@ export function DashboardBarChart({
             {data.map((entry, index) => (
               <div key={entry.label}>
                 <div className="flex items-baseline justify-between gap-3 text-sm">
-                  <span className="font-medium text-ink">{entry.label}</span>
+                  <span className="font-medium text-foreground">{entry.label}</span>
                   <span className="text-right text-xs text-muted-foreground">
-                    <span className="text-sm font-semibold text-ink">{entry.value}</span>
+                    <span className="text-sm font-semibold text-foreground">{entry.value}</span>
                     {entry.hint ? ` · ${entry.hint}` : ""}
                   </span>
                 </div>

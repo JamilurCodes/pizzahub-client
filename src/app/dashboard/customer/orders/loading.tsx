@@ -9,13 +9,13 @@ export default function CustomerOrdersLoading() {
 
       <div className="grid gap-3 sm:grid-cols-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="h-24 rounded-2xl border border-black/6 bg-white" />
+          <div key={index} className="h-24 rounded-2xl border border-black/6 bg-card" />
         ))}
       </div>
 
       <div className="space-y-3">
         {Array.from({ length: 3 }).map((_, index) => (
-          <div key={index} className="h-56 rounded-2xl border border-black/6 bg-white" />
+          <div key={index} className="h-56 rounded-2xl border border-black/6 bg-card" />
         ))}
       </div>
     </div>

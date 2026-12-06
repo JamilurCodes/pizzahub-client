@@ -88,10 +88,10 @@ export function SubscribePanel({
   }
 
   return (
-    <div className="rounded-2xl border border-black/6 bg-white p-5 shadow-sm sm:p-6">
+    <div className="rounded-2xl border border-black/6 bg-card p-5 shadow-sm sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h2 className="flex items-center gap-2 text-lg font-semibold text-ink">
+          <h2 className="flex items-center gap-2 text-lg font-semibold text-foreground">
             <Sparkles className="size-5 text-brand-orange" />
             PizzaHub Premium
           </h2>
@@ -99,7 +99,7 @@ export function SubscribePanel({
             {PREMIUM_PERIOD_DAYS} days of unlimited menu slots and a Premium badge on the storefront.
           </p>
         </div>
-        <p className="text-2xl font-semibold tracking-[-0.03em] text-ink">
+        <p className="text-2xl font-semibold tracking-[-0.03em] text-foreground">
           {price.format(PREMIUM_PRICE_USD)}
           <span className="ml-1 text-sm font-medium text-muted-foreground">
             / {PREMIUM_PERIOD_DAYS} days
@@ -107,7 +107,7 @@ export function SubscribePanel({
         </p>
       </div>
 
-      <ul className="mt-4 grid gap-2 text-sm text-ink/80 sm:grid-cols-2">
+      <ul className="mt-4 grid gap-2 text-sm text-foreground/80 sm:grid-cols-2">
         <li className="flex items-start gap-2">
           <span aria-hidden="true" className="mt-1 size-1.5 shrink-0 rounded-full bg-brand" />
           Publish more than three active menu items

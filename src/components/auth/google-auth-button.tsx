@@ -35,7 +35,7 @@ export function GoogleAuthButton({ label }: { label: string }) {
       size="lg"
       onClick={onClick}
       disabled={loading}
-      className="h-12 w-full rounded-xl border-black/10 bg-white text-sm font-semibold shadow-none hover:bg-black/3"
+      className="h-12 w-full rounded-xl border-black/10 bg-card text-sm font-semibold shadow-none hover:bg-black/3"
     >
       <FcGoogle className="size-5" />
       {loading ? "Connecting…" : label}

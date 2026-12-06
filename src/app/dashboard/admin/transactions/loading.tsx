@@ -8,7 +8,7 @@ export default function AdminTransactionsLoading() {
       </div>
 
       <div className="h-8 w-44 rounded bg-black/5" />
-      <div className="h-64 rounded-2xl border border-black/6 bg-white" />
+      <div className="h-64 rounded-2xl border border-black/6 bg-card" />
     </div>
   )
 }
