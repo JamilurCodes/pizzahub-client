@@ -1,12 +1,17 @@
 import Link from "next/link"
 import { CreditCard } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
+import { dashboardHome, getDashboardSession } from "@/lib/dashboard"
+import { normalizeRole } from "@/types/user"
 
 export const metadata = {
   title: "Checkout cancelled",
 }
 
-export default function PaymentCancelPage() {
+export default async function PaymentCancelPage() {
+  const session = await getDashboardSession("/payment/cancel")
+  const role = normalizeRole(session.user.role)
+
   return (
     <main className="mx-auto w-full max-w-3xl flex-1 px-5 py-12 sm:px-8 lg:py-16">
       <div className="rounded-2xl border border-black/6 bg-card p-8 text-center shadow-sm">
@@ -18,10 +23,10 @@ export default function PaymentCancelPage() {
         </p>
         <div className="mt-5 flex flex-wrap justify-center gap-3">
           <Link
-            href="/dashboard/vendor/subscription"
+            href={role === "vendor" ? "/dashboard/vendor/subscription" : dashboardHome[role]}
             className={buttonVariants({ className: "h-10 rounded-xl px-4 text-sm font-semibold" })}
           >
-            Back to subscription
+            {role === "vendor" ? "Back to subscription" : "Back to my dashboard"}
           </Link>
           <Link
             href="/menu"
