@@ -15,7 +15,7 @@ vendors publish menus and fulfil orders, and admins moderate the marketplace.
 
 This repository is the **client** — a Next.js 16 App Router app that renders the storefront, the
 auth screens and the role dashboards. The REST API, JWT middleware and Stripe webhook live in a
-separate Express + MongoDB service (see `../pizzhub-server`).
+separate Express + MongoDB service at `../pizzahub-server`.
 
 ## Commands
 
@@ -47,27 +47,35 @@ src/
       sign-in/page.tsx
       sign-up/page.tsx
     api/auth/[...all]/   # Better Auth handler (GET + POST)
-    dashboard/page.tsx   # session-gated landing page for every role
+    dashboard/           # role area; `/dashboard` redirects by role
+      customer/          # overview + orders
+      vendor/            # overview, menu CRUD, orders, subscription
+      admin/             # overview, users, menu moderation, transactions
+      profile/           # shared profile settings
     menu/page.tsx        # public menu search, filters, sorting and pagination
     menu/[id]/page.tsx   # protected item details and order request
-    layout.tsx           # fonts, metadata, header, footer, Toaster
+    payment/             # Stripe success / cancel landing pages
+    layout.tsx           # theme bootstrap, fonts, metadata, header, footer, Toaster
     page.tsx             # marketing homepage and featured menu
-    globals.css          # brand tokens + shadcn theme
+    globals.css          # brand tokens, light + dark themes
   components/
+    dashboard/           # shell, stat cards, tables, charts, order timeline
+    home/, menu/, auth/  # page sections, cards and forms
+    theme-toggle.tsx     # dark/light switch
     site-header.tsx      # responsive navbar, session-aware
     site-footer.tsx      # global footer
     user-menu.tsx        # avatar dropdown + sign out
-    menu/                # menu cards, featured menu and order form
     hero.tsx, logo.tsx, user-avatar.tsx
-    auth/                # Google button, password checklist
     ui/                  # shadcn primitives (card, field, input, button, toast, …)
   lib/
     auth.ts              # Better Auth server config (server-only)
     auth.client.ts       # createAuthClient + typed hooks
-    api.ts               # public and bearer-token fetch helpers for the Express API
-  types/menu.ts          # shared menu API types
-    password.ts          # shared password rules
-    utils.ts             # cn helper
+    api.ts               # public and bearer-token fetch helpers (client)
+    server-api.ts        # authenticated fetch for Server Components
+    dashboard.ts         # session and role guards
+    navigation.ts        # role-aware nav links
+    search-params.ts     # URL param parsing helpers
+  types/                 # shared API types (menu, order, admin, user, …)
 ```
 
 ## Auth
@@ -82,7 +90,8 @@ src/
   `role` (`customer | vendor | admin`), `isBlocked`, `businessName`, `subscriptionPlan`,
   `subscriptionExpiresAt`.
 - A `databaseHooks.user.create.before` hook clamps public sign-ups to `customer` or `vendor` so a
-  crafted request cannot self-assign `admin`. Never trust a role from the client without this hook.
+  crafted request cannot self-assign `admin`. A matching `update.before` hook re-asserts the stored
+  role, so the profile form cannot escalate privileges either. Never trust a role from the client.
 - Google sign-in needs `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; without them Better Auth logs
   a warning and the button fails at runtime.
 - The Express API verifies the same JWT through the Better Auth JWKS endpoint and then re-reads
@@ -90,11 +99,22 @@ src/
 - The JWT plugin signs tokens for the API; the client mints one with
   `GET /api/auth/token` (see `src/lib/api.ts`) and sends it as `Authorization: Bearer …`.
   Issuer and audience both default to `BETTER_AUTH_URL`, so the API must use the same value.
+- Server Components read the session through `getDashboardSession` / `requireDashboardRole` in
+  `src/lib/dashboard.ts`. The latter redirects wrong-role users to their own dashboard and returns
+  blocked users so the layout can render the restricted state.
 
 ## UI conventions
 
 - Brand tokens live in `src/app/globals.css`: `--brand`, `--brand-dark`, `--brand-orange`,
-  `--ink`, `--cream`. Use `bg-brand`, `text-ink`, `border-black/[0.06]` etc. instead of raw hex.
+  `--ink`, `--cream`, plus the semantic shadcn tokens. Use `bg-brand`, `text-foreground`,
+  `bg-card`, `border-black/6` etc. instead of raw hex.
+- Light and dark themes are the same token names under `:root` and `.dark`. `.dark` also flips
+  `--color-black`, so `border-black/6`, `bg-black/3` and similar washes stay subtle on dark
+  surfaces. Fixed photo overlays and the ink hero use `bg-ink` / `from-ink/…` because they must
+  stay dark in both themes.
+- The theme toggle persists to `localStorage` (`pizzahub-theme`) and defaults to the OS
+  `prefers-color-scheme`. An inline script in `src/app/layout.tsx` applies the class before paint;
+  `@custom-variant dark` makes `dark:` utilities follow that class.
 - Compose pages from `src/components/ui/*`. `Field`, `FieldGroup`, `FieldLabel` and `Input` are the
   standard form building blocks; keep labels wired with `htmlFor`/`id`.
 - Feedback uses the Base UI toast manager — `toast.add({ type, title, description })` from
@@ -115,6 +135,7 @@ BETTER_AUTH_URL=http://localhost:3000
 MONGODB_URI=
 GOOGLE_CLIENT_ID=
 GOOGLE_CLIENT_SECRET=
+NEXT_PUBLIC_API_URL=http://localhost:5000
 ```
 
 `NEXT_PUBLIC_*` values are the only ones exposed to the browser; `BETTER_AUTH_URL` is server-only,
@@ -132,8 +153,14 @@ so `createAuthClient` intentionally relies on the same-origin default.
 
 ## Roadmap / known gaps
 
-- Vendor, admin and customer dashboards are placeholders; only the shared `/dashboard` landing
-  exists today.
-- `/orders` and the role-specific dashboard pages are still pending. Public `/menu` browsing, protected item details and order creation are implemented in the current storefront milestone.
-- Stripe checkout/webhook, ImgBB uploads and the Express API live in the server repository.
-- Google credentials are still missing locally, so the social button is untested end to end.
+- Customer, vendor and admin dashboards, profile settings, menu CRUD, order handling, admin
+  moderation and Stripe subscription pages are implemented.
+- Reviews/ratings, favorites and email notifications (unselected optional requirements) are not
+  implemented. Dark/light mode and the order status timeline are.
+- Order status updates are fetched on navigation, not pushed in real time; a stale tab receives a
+  server error and refresh message instead of silently changing state.
+- Stripe and ImgBB are optional integrations: without their keys the API returns a clear
+  configuration error and the UI degrades to URL-based images / disabled checkout.
+- Google sign-in needs OAuth credentials in the environment; there is no local password bypass.
+- There is no automated test suite; the checks are `npm run lint`, `npm run build` and manual
+  walkthroughs of each role.
