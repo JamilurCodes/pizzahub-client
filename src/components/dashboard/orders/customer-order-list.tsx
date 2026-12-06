@@ -14,6 +14,7 @@ import {
   X,
 } from "lucide-react"
 import { EmptyState } from "@/components/dashboard/empty-state"
+import { OrderTimeline } from "@/components/dashboard/orders/order-timeline"
 import { StatusBadge } from "@/components/dashboard/status-badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
@@ -109,15 +110,15 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
             className={cn(
               "inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold transition-colors",
               filter === value
-                ? "bg-ink text-white"
-                : "bg-white text-ink/65 ring-1 ring-black/8 hover:bg-black/3 hover:text-ink",
+                ? "bg-foreground text-background"
+                : "bg-card text-foreground/65 ring-1 ring-black/8 hover:bg-black/3 hover:text-foreground",
             )}
           >
             {filterLabels[value]}
             <span
               className={cn(
                 "rounded-full px-1.5 py-0.5 text-[0.65rem]",
-                filter === value ? "bg-white/15 text-white" : "bg-black/6 text-ink/60",
+                filter === value ? "bg-background/15 text-background" : "bg-black/6 text-foreground/60",
               )}
             >
               {counts[value]}
@@ -127,8 +128,8 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
       </div>
 
       {visibleOrders.length === 0 ? (
-        <div className="rounded-2xl border border-dashed border-black/15 bg-white/70 px-6 py-10 text-center">
-          <p className="text-sm font-semibold text-ink">Nothing here</p>
+        <div className="rounded-2xl border border-dashed border-black/15 bg-card/70 px-6 py-10 text-center">
+          <p className="text-sm font-semibold text-foreground">Nothing here</p>
           <p className="mt-1 text-sm text-muted-foreground">
             Try another status filter to see the rest of your orders.
           </p>
@@ -143,10 +144,10 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
             return (
               <article
                 key={order.id}
-                className="overflow-hidden rounded-2xl border border-black/6 bg-white shadow-[0_14px_40px_-34px_rgba(23,19,16,0.4)]"
+                className="overflow-hidden rounded-2xl border border-black/6 bg-card shadow-[0_14px_40px_-34px_rgba(23,19,16,0.4)]"
               >
                 <div className="flex flex-col sm:flex-row">
-                  <div className="relative h-36 w-full shrink-0 bg-[#f0e5d8] sm:h-auto sm:w-40">
+                  <div className="relative h-36 w-full shrink-0 bg-secondary sm:h-auto sm:w-40">
                     {order.itemImage ? (
                       <Image
                         src={order.itemImage}
@@ -156,7 +157,7 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
                         className="object-cover"
                       />
                     ) : (
-                      <div className="flex h-full items-center justify-center text-xs font-semibold text-ink/40">
+                      <div className="flex h-full items-center justify-center text-xs font-semibold text-foreground/40">
                         No photo
                       </div>
                     )}
@@ -166,7 +167,7 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <div className="flex flex-wrap items-center gap-2">
-                          <h2 className="truncate text-lg font-semibold tracking-tight text-ink">
+                          <h2 className="truncate text-lg font-semibold tracking-tight text-foreground">
                             {order.itemName}
                           </h2>
                           <StatusBadge status={order.status} />
@@ -181,7 +182,7 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
                     <div className="mt-3 flex flex-wrap items-center gap-3 rounded-xl bg-black/3 px-3 py-2">
                       <UserAvatar name={order.vendor?.name ?? "Vendor"} image={order.vendor?.image ?? null} className="size-8" />
                       <div className="min-w-0">
-                        <p className="truncate text-sm font-semibold text-ink">
+                        <p className="truncate text-sm font-semibold text-foreground">
                           {vendorName ?? "Vendor unavailable"}
                         </p>
                         <p className="inline-flex items-center gap-1 truncate text-xs text-muted-foreground">
@@ -198,7 +199,7 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
                           <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                             Delivery date
                           </dt>
-                          <dd className="font-medium text-ink">{formatOrderDate(order.deliveryDate)}</dd>
+                          <dd className="font-medium text-foreground">{formatOrderDate(order.deliveryDate)}</dd>
                         </div>
                       </div>
 
@@ -208,7 +209,7 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
                           <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                             Delivery address
                           </dt>
-                          <dd className="break-words font-medium text-ink">{order.deliveryAddress}</dd>
+                          <dd className="break-words font-medium text-foreground">{order.deliveryAddress}</dd>
                         </div>
                       </div>
 
@@ -219,11 +220,18 @@ export function CustomerOrderList({ orders }: { orders: CustomerOrder[] }) {
                             <dt className="text-xs font-semibold uppercase tracking-[0.12em] text-muted-foreground">
                               Your message
                             </dt>
-                            <dd className="break-words text-ink/80">{order.message}</dd>
+                            <dd className="break-words text-foreground/80">{order.message}</dd>
                           </div>
                         </div>
                       ) : null}
                     </dl>
+
+                    <OrderTimeline
+                      status={order.status}
+                      createdAt={order.createdAt}
+                      updatedAt={order.updatedAt}
+                      deliveryDate={order.deliveryDate}
+                    />
 
                     {order.status === "pending" ? (
                       <div className="mt-auto flex flex-wrap items-center gap-2 border-t border-black/6 pt-4">
