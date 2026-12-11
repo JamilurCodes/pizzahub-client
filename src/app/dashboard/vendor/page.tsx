@@ -8,6 +8,7 @@ import {
   Package,
   PlusCircle,
   RefreshCw,
+  Store,
   UtensilsCrossed,
 } from "lucide-react"
 import { DashboardBarChart } from "@/components/dashboard/bar-chart"
@@ -203,6 +204,16 @@ export default async function VendorOverviewPage() {
                 <span className="inline-flex items-center gap-2">
                   <ClipboardList className="size-4 text-brand" />
                   Review customer orders
+                </span>
+                <ArrowRight className="size-4 text-muted-foreground" />
+              </Link>
+              <Link
+                href="/dashboard/profile"
+                className="flex items-center justify-between rounded-xl border border-black/6 px-3 py-3 text-sm font-semibold text-foreground transition-colors hover:bg-black/3"
+              >
+                <span className="inline-flex items-center gap-2">
+                  <Store className="size-4 text-brand" />
+                  Restaurant profile
                 </span>
                 <ArrowRight className="size-4 text-muted-foreground" />
               </Link>
