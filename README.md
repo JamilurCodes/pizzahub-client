@@ -13,6 +13,15 @@ Stripe webhook and ImgBB upload proxy live in the companion server repository
 (`pizzahub-server`). Authentication stays in the client (Better Auth), so the session cookie is
 always same-origin.
 
+## Links
+
+| Resource | URL |
+| --- | --- |
+| Live site | *add the deployed client URL here after deploying (for example `https://pizzahub.vercel.app`)* |
+| Client repository | <https://github.com/JamilurCodes/pizzahub-client> |
+| Server repository | <https://github.com/JamilurCodes/pizzahub-server> |
+| Server API | *add the deployed API URL here, e.g. `https://pizzahub-api.onrender.com`* |
+
 | Storefront | Storefront in dark mode |
 | --- | --- |
 | ![PizzaHub homepage](docs/screenshots/home-light.jpg) | ![PizzaHub homepage in dark mode](docs/screenshots/home-dark.jpg) |
@@ -156,9 +165,11 @@ Client environment:
 | `BETTER_AUTH_SECRET` | yes | Signs sessions and encrypts JWKS keys |
 | `BETTER_AUTH_URL` | yes | Public origin; also the JWT issuer/audience |
 | `MONGODB_URI` | yes | Shared database |
+| `MONGODB_DB_NAME` | no | Database name (default `pizzahub`); must match the API's `DB_NAME` |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | for Google login | OAuth credentials |
 | `NEXT_PUBLIC_API_URL` | no | Express API base URL (default `http://localhost:5000`) |
 | `NEXT_PUBLIC_BETTER_AUTH_URL` | no | Auth client origin; omit to use the current origin |
+| `BETTER_AUTH_TRUSTED_ORIGINS` | no | Extra comma-separated origins allowed to call Better Auth |
 
 Generate a secret with `openssl rand -base64 32` (or any 32-byte random string).
 
@@ -220,7 +231,8 @@ idempotent through a unique index on the Stripe session id.
 ### 6. ImgBB (optional locally)
 
 Create a key at <https://api.imgbb.com/> and set `IMGBB_API_KEY` in the server environment. Without
-it the upload endpoint returns `503`, and the menu form falls back to pasting image URLs.
+it the upload endpoint returns `503` with a clear configuration message, so new menu items cannot be
+created (the profile form still accepts an image URL).
 
 ## Challenge write-ups
 
@@ -295,24 +307,53 @@ order behind the status filter.
 
 ## Deployment
 
-### Client (Vercel or similar)
+Both services are plain Node deployments. The steps below describe the live demo; swap the
+placeholder URLs for your own.
 
-1. Import the repository, keep the default Next.js build (`npm run build`).
-2. Set `BETTER_AUTH_SECRET`, `BETTER_AUTH_URL` (the exact deployed origin, e.g.
-   `https://pizzahub.vercel.app`), `MONGODB_URI`, `NEXT_PUBLIC_API_URL` and the Google credentials.
+### Client (Vercel)
+
+1. Import `pizzahub-client` and keep the default Next.js build (`npm run build`).
+2. Set the environment variables:
+
+   | Variable | Value |
+   | --- | --- |
+   | `BETTER_AUTH_SECRET` | a fresh 32-byte secret (`openssl rand -base64 32`) |
+   | `BETTER_AUTH_URL` | the exact deployed origin, e.g. `https://pizzahub.vercel.app` |
+   | `MONGODB_URI` | the same Atlas cluster the API uses |
+   | `MONGODB_DB_NAME` | `pizzahub` (must equal the API's `DB_NAME`) |
+   | `NEXT_PUBLIC_API_URL` | the deployed API origin, e.g. `https://pizzahub-api.onrender.com` |
+   | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | production OAuth client |
+   | `NEXT_PUBLIC_BETTER_AUTH_URL` | omit it so the client uses the current origin |
+
 3. Add the production callback URL to the Google OAuth console:
    `https://<your-domain>/api/auth/callback/google`.
+4. **Keep the deployment publicly reachable.** The Express API fetches
+   `https://<your-domain>/api/auth/jwks` to verify access tokens, so Vercel Deployment Protection
+   (password/SSO) would break every protected API call.
 
-### API (Render, Railway, Fly.io or similar)
+### API (Render — a `render.yaml` blueprint is included)
 
-1. Build with `npm run build`, start with `npm start`.
-2. Set `MONGODB_URI`, `DB_NAME`, `BETTER_AUTH_URL` (the **client** origin), `CLIENT_URL` (also the
-   client origin), Stripe and ImgBB keys.
-3. Create the production Stripe webhook pointing at
-   `https://<api-domain>/api/stripe/webhook` with the checkout events listed above, and copy its
-   signing secret into `STRIPE_WEBHOOK_SECRET`.
-4. Allow the client origin in CORS (`CLIENT_URL`) and keep `BETTER_AUTH_URL` identical on both
-   services — it is the JWT issuer and audience.
+1. Create a Blueprint from `pizzahub-server`; `render.yaml` sets the build/start commands. Fill in
+   the `sync: false` secrets in the dashboard.
+2. Set `MONGODB_URI`, `DB_NAME` (`pizzahub`), `BETTER_AUTH_URL` (the **client** origin),
+   `CLIENT_URL` (also the client origin), Stripe and ImgBB keys. The API refuses to boot with an
+   invalid configuration, so read the logs first if the health check fails.
+3. Create the production Stripe webhook pointing at `https://<api-domain>/api/stripe/webhook` with
+   the checkout events listed above, and copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
+4. Keep `BETTER_AUTH_URL` identical on both services — it is the JWT issuer and audience.
+5. Health check: `https://<api-domain>/api/health` should return `{ "status": "ok" }`.
+
+### Production admin account
+
+Public sign-up cannot create admins. Sign up a normal account on the live site, then promote it
+from a machine that can reach the production database:
+
+```bash
+cd ../pizzahub-server
+npm run make-admin -- you@example.com   # with MONGODB_URI/DB_NAME pointing at production
+```
+
+Sign out and back in, then submit those credentials with the assignment.
 
 ## Scripts
 
@@ -329,6 +370,6 @@ order behind the status filter.
 - `.env` files are git-ignored; only `.env.example` is committed.
 - Premium vendors are prioritised on the homepage and skip the free menu-size limit.
 - Without Stripe keys the subscription button surfaces the API's configuration error; without an
-  ImgBB key the menu form accepts image URLs instead.
+  ImgBB key menu item uploads return a clear configuration error.
 - Tests are not part of the assignment; the project is verified with `npm run lint`,
   `npm run build` and manual end-to-end checks through all three dashboards.
