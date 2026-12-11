@@ -22,6 +22,8 @@ always same-origin.
 | Server repository | <https://github.com/JamilurCodes/pizzahub-server> |
 | Server API | *add the deployed API URL here, e.g. `https://pizzahub-api.onrender.com`* |
 
+## Screenshots
+
 | Storefront | Storefront in dark mode |
 | --- | --- |
 | ![PizzaHub homepage](docs/screenshots/home-light.jpg) | ![PizzaHub homepage in dark mode](docs/screenshots/home-dark.jpg) |
@@ -307,7 +309,7 @@ order behind the status filter.
 
 ## Deployment
 
-Both services are plain Node deployments. The steps below describe the live demo; swap the
+Both services are plain Node deployments. These are the steps used to publish this project; swap the
 placeholder URLs for your own.
 
 ### Client (Vercel)
