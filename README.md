@@ -17,10 +17,10 @@ always same-origin.
 
 | Resource | URL |
 | --- | --- |
-| Live site | *add the deployed client URL here after deploying (for example `https://pizzahub.vercel.app`)* |
+| Live site | <https://pizzahub-six-client.vercel.app> |
 | Client repository | <https://github.com/JamilurCodes/pizzahub-client> |
 | Server repository | <https://github.com/JamilurCodes/pizzahub-server> |
-| Server API | *add the deployed API URL here, e.g. `https://pizzahub-api.onrender.com`* |
+| Server API | <https://pizzahub-server-six-pi.vercel.app> |
 
 ## Screenshots
 
@@ -309,41 +309,52 @@ order behind the status filter.
 
 ## Deployment
 
-Both services are plain Node deployments. These are the steps used to publish this project; swap the
-placeholder URLs for your own.
+Both services are deployed on Vercel and redeploy automatically from `main`:
+
+| Service | Vercel project | Production URL |
+| --- | --- | --- |
+| Client (this repo) | `pizzahub-six-client` | <https://pizzahub-six-client.vercel.app> |
+| API (`pizzahub-server`) | `pizzahub-server` | <https://pizzahub-server-six-pi.vercel.app> |
 
 ### Client (Vercel)
 
-1. Import `pizzahub-client` and keep the default Next.js build (`npm run build`).
-2. Set the environment variables:
+1. Import `pizzahub-client`, keep the default Next.js build (`npm run build`) and the production
+   branch `main`.
+2. Set the environment variables for **Production** (and the non-URL ones for **Preview**):
 
    | Variable | Value |
    | --- | --- |
    | `BETTER_AUTH_SECRET` | a fresh 32-byte secret (`openssl rand -base64 32`) |
-   | `BETTER_AUTH_URL` | the exact deployed origin, e.g. `https://pizzahub.vercel.app` |
+   | `BETTER_AUTH_URL` | the exact production origin, e.g. `https://pizzahub-six-client.vercel.app` |
    | `MONGODB_URI` | the same Atlas cluster the API uses |
    | `MONGODB_DB_NAME` | `pizzahub` (must equal the API's `DB_NAME`) |
-   | `NEXT_PUBLIC_API_URL` | the deployed API origin, e.g. `https://pizzahub-api.onrender.com` |
+   | `NEXT_PUBLIC_API_URL` | the deployed API origin, e.g. `https://pizzahub-server-six-pi.vercel.app` |
    | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | production OAuth client |
    | `NEXT_PUBLIC_BETTER_AUTH_URL` | omit it so the client uses the current origin |
 
+   `BETTER_AUTH_URL` is deliberately Production-only: every Preview deployment has its own origin,
+   so Better Auth derives it from the request there. Preview tokens then carry the preview origin as
+   issuer, which the API rejects — test sign-in problems on the production URL, not a preview.
 3. Add the production callback URL to the Google OAuth console:
-   `https://<your-domain>/api/auth/callback/google`.
+   `https://pizzahub-six-client.vercel.app/api/auth/callback/google` (plus the same origin under
+   *Authorized JavaScript origins*).
 4. **Keep the deployment publicly reachable.** The Express API fetches
    `https://<your-domain>/api/auth/jwks` to verify access tokens, so Vercel Deployment Protection
-   (password/SSO) would break every protected API call.
+   (password/SSO) applied to the production alias would break every protected API call.
 
-### API (Render — a `render.yaml` blueprint is included)
+### API (Vercel — `vercel.json` with a `services` entry is included)
 
-1. Create a Blueprint from `pizzahub-server`; `render.yaml` sets the build/start commands. Fill in
-   the `sync: false` secrets in the dashboard.
+1. Import `pizzahub-server`; `vercel.json` builds `src/app.ts` with `npm run build` and routes every
+   request to it.
 2. Set `MONGODB_URI`, `DB_NAME` (`pizzahub`), `BETTER_AUTH_URL` (the **client** origin),
-   `CLIENT_URL` (also the client origin), Stripe and ImgBB keys. The API refuses to boot with an
-   invalid configuration, so read the logs first if the health check fails.
+   `CLIENT_URL` (also the client origin), Stripe and ImgBB keys for Production and Preview. The API
+   refuses to boot with an invalid configuration, so read the logs first if the health check fails.
 3. Create the production Stripe webhook pointing at `https://<api-domain>/api/stripe/webhook` with
    the checkout events listed above, and copy its signing secret into `STRIPE_WEBHOOK_SECRET`.
-4. Keep `BETTER_AUTH_URL` identical on both services — it is the JWT issuer and audience.
+4. Keep `BETTER_AUTH_URL` identical on both services — it is the JWT issuer and audience, and the
+   API verifies tokens against `<BETTER_AUTH_URL>/api/auth/jwks`.
 5. Health check: `https://<api-domain>/api/health` should return `{ "status": "ok" }`.
+6. `render.yaml` is kept as an alternative host; steps 2-5 apply to it unchanged.
 
 ### Production admin account
 
