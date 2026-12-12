@@ -76,6 +76,8 @@ always same-origin.
   subscription plan are read-only.
 - **Dark / light mode** (optional feature) with OS-preference default and persistence.
 - Loading skeletons, route-level error/not-found pages and toast feedback for every mutation.
+- **Shareable and crawlable**: generated `robots.txt`, `sitemap.xml`, web manifest, 1200×630 Open
+  Graph card and per-page titles/canonicals; dashboards and auth screens are `noindex`.
 - Responsive at 390 px, 768 px and 1440 px.
 
 ## Tech stack
@@ -105,9 +107,13 @@ src/
       profile/                 # shared profile settings
     menu/                      # public menu + item details
     payment/                   # Stripe success / cancel landing pages
-    layout.tsx                 # theme bootstrap, fonts, header, footer, Toaster
+    layout.tsx                 # theme bootstrap, fonts, metadata, header, footer, Toaster
     page.tsx                   # marketing homepage
     globals.css                # brand tokens, light + dark themes
+    robots.ts, sitemap.ts      # crawl rules and public URLs
+    manifest.ts, icon.svg      # installable app metadata and favicon
+    opengraph-image.tsx        # generated 1200×630 social card
+    global-error.tsx           # self-contained fallback for root layout errors
   components/
     dashboard/                 # shell, stat cards, tables, charts, order timeline
     home/, menu/, auth/        # page sections and forms
@@ -119,6 +125,7 @@ src/
     api.ts                     # public fetch + bearer-token fetch helpers
     server-api.ts              # server-component fetch helper
     dashboard.ts               # session and role guards
+    site.ts                    # canonical origin + shared metadata copy
   types/                       # shared API types
 ```
 
@@ -171,6 +178,7 @@ Client environment:
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | for Google login | OAuth credentials |
 | `NEXT_PUBLIC_API_URL` | no | Express API base URL (default `http://localhost:5000`) |
 | `NEXT_PUBLIC_BETTER_AUTH_URL` | no | Auth client origin; omit to use the current origin |
+| `NEXT_PUBLIC_SITE_URL` | no | Canonical origin for `robots.txt`, `sitemap.xml` and the OG image; detected from Vercel when omitted |
 | `BETTER_AUTH_TRUSTED_ORIGINS` | no | Extra comma-separated origins allowed to call Better Auth |
 
 Generate a secret with `openssl rand -base64 32` (or any 32-byte random string).
@@ -331,6 +339,7 @@ Both services are deployed on Vercel and redeploy automatically from `main`:
    | `NEXT_PUBLIC_API_URL` | the deployed API origin, e.g. `https://pizzahub-server-six-pi.vercel.app` |
    | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | production OAuth client |
    | `NEXT_PUBLIC_BETTER_AUTH_URL` | omit it so the client uses the current origin |
+   | `NEXT_PUBLIC_SITE_URL` | optional canonical origin when the site moves to a custom domain |
 
    `BETTER_AUTH_URL` is deliberately Production-only: every Preview deployment has its own origin,
    so Better Auth derives it from the request there. Preview tokens then carry the preview origin as

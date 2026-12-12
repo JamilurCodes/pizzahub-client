@@ -1,8 +1,16 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { Search, SlidersHorizontal } from "lucide-react";
 import { MenuCard } from "@/components/menu/menu-card";
 import { publicApiFetch, ApiError } from "@/lib/api";
 import { MENU_CATEGORIES, type MenuCategory, type MenuListResponse } from "@/types/menu";
+
+export const metadata: Metadata = {
+  title: "Browse the menu",
+  description:
+    "Search wood-fired pizza by name, narrow the menu by category or location and sort by price to find your next favourite.",
+  alternates: { canonical: "/menu" },
+};
 
 type SearchParams = Promise<{
   search?: string | string[];

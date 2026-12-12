@@ -58,6 +58,10 @@ src/
     layout.tsx           # theme bootstrap, fonts, metadata, header, footer, Toaster
     page.tsx             # marketing homepage and featured menu
     globals.css          # brand tokens, light + dark themes
+    robots.ts, sitemap.ts
+    manifest.ts, icon.svg
+    opengraph-image.tsx  # generated 1200×630 social card
+    global-error.tsx     # self-contained root-layout error fallback
   components/
     dashboard/           # shell, stat cards, tables, charts, order timeline
     home/, menu/, auth/  # page sections, cards and forms
@@ -75,6 +79,7 @@ src/
     dashboard.ts         # session and role guards
     navigation.ts        # role-aware nav links
     search-params.ts     # URL param parsing helpers
+    site.ts              # canonical origin + shared metadata copy
   types/                 # shared API types (menu, order, admin, user, …)
 ```
 
