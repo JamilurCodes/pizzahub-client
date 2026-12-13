@@ -42,6 +42,14 @@ export type AdminUsersResponse = {
   pagination: Pagination;
 };
 
+export type AdminRoleUpdateResponse = {
+  id: string;
+  role: DashboardRole;
+  previousRole: DashboardRole;
+  /** Number of vendor listings moved to inactive when a vendor was demoted. */
+  deactivatedItems: number;
+};
+
 export type AdminMenuResponse = {
   items: MenuItem[];
   pagination: Pagination;

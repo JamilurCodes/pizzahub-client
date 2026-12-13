@@ -99,6 +99,9 @@ src/
 - A `databaseHooks.user.create.before` hook clamps public sign-ups to `customer` or `vendor` so a
   crafted request cannot self-assign `admin`. A matching `update.before` hook re-asserts the stored
   role, so the profile form cannot escalate privileges either. Never trust a role from the client.
+- The first admin is promoted out-of-band with `npm run make-admin -- <email>` in the server repo;
+  after that, admins can change roles from **Manage users** (the API rejects self-changes, demoting
+  the last admin, and changing a blocked account).
 - Google sign-in needs `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET`; without them Better Auth logs
   a warning and the button fails at runtime.
 - The Express API verifies the same JWT through the Better Auth JWKS endpoint and then re-reads
@@ -163,7 +166,7 @@ so `createAuthClient` intentionally relies on the same-origin default.
 ## Roadmap / known gaps
 
 - Customer, vendor and admin dashboards, profile settings, menu CRUD, order handling, admin
-  moderation and Stripe subscription pages are implemented.
+  moderation (roles, blocking, menu approval) and Stripe subscription pages are implemented.
 - Reviews/ratings, favorites and email notifications (unselected optional requirements) are not
   implemented. Dark/light mode and the order status timeline are.
 - Order status updates are fetched on navigation, not pushed in real time; a stale tab receives a

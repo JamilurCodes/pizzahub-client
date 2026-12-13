@@ -2,19 +2,25 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
-import { Ban, CircleCheck, LoaderCircle } from "lucide-react"
+import { Ban, CircleCheck, LoaderCircle, UserCog } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { UserAvatar } from "@/components/user-avatar"
 import { ApiError, apiFetch } from "@/lib/api"
 import { cn } from "@/lib/utils"
-import type { AdminUser } from "@/types/admin"
-import type { DashboardRole } from "@/types/user"
+import type { AdminRoleUpdateResponse, AdminUser } from "@/types/admin"
+import { DASHBOARD_ROLES, type DashboardRole } from "@/types/user"
 
 const roleStyles: Record<DashboardRole, string> = {
   customer: "bg-black/6 text-foreground/70",
   vendor: "bg-brand/8 text-brand",
   admin: "bg-foreground text-background",
+}
+
+const roleLabels: Record<DashboardRole, string> = {
+  customer: "Customer",
+  vendor: "Vendor",
+  admin: "Admin",
 }
 
 const dateFormatter = new Intl.DateTimeFormat("en-US", { dateStyle: "medium" })
@@ -35,6 +41,8 @@ export function AdminUserTable({
   const router = useRouter()
   const [busyId, setBusyId] = useState<string | null>(null)
   const [confirmingId, setConfirmingId] = useState<string | null>(null)
+  const [editingRoleId, setEditingRoleId] = useState<string | null>(null)
+  const [roleDraft, setRoleDraft] = useState<DashboardRole>("customer")
 
   async function toggleBlock(user: AdminUser) {
     setBusyId(user.id)
@@ -66,10 +74,51 @@ export function AdminUserTable({
     }
   }
 
+  async function updateRole(user: AdminUser) {
+    setBusyId(user.id)
+
+    try {
+      const result = await apiFetch<AdminRoleUpdateResponse>(
+        `/api/admin/users/${user.id}/role`,
+        {
+          method: "PATCH",
+          body: JSON.stringify({ role: roleDraft }),
+        },
+      )
+
+      const deactivated =
+        result.deactivatedItems > 0
+          ? ` ${result.deactivatedItems} listed menu item${result.deactivatedItems === 1 ? "" : "s"} moved to inactive.`
+          : ""
+
+      toast.add({
+        type: "success",
+        title: "Role updated",
+        description:
+          result.role === "admin"
+            ? `${user.name} is now an admin and can open the admin dashboard.`
+            : result.previousRole === "admin"
+              ? `${user.name} is now a ${result.role} and lost admin access.${deactivated}`
+              : `${user.name} is now a ${result.role}.${deactivated}`,
+      })
+
+      setEditingRoleId(null)
+      router.refresh()
+    } catch (error) {
+      toast.add({
+        type: "error",
+        title: "Could not change this role",
+        description: error instanceof ApiError ? error.message : "Please try again.",
+      })
+    } finally {
+      setBusyId(null)
+    }
+  }
+
   return (
     <div className="overflow-hidden rounded-2xl border border-black/6 bg-card shadow-sm">
       <div className="overflow-x-auto">
-        <table className="w-full min-w-[720px] text-left text-sm">
+        <table className="w-full min-w-[780px] text-left text-sm">
           <caption className="sr-only">PizzaHub accounts</caption>
           <thead className="bg-black/3 text-xs uppercase tracking-[0.12em] text-muted-foreground">
             <tr>
@@ -84,6 +133,7 @@ export function AdminUserTable({
             {users.map((user) => {
               const busy = busyId === user.id
               const confirming = confirmingId === user.id
+              const editingRole = editingRoleId === user.id
               const isSelf = user.id === currentUserId
               const isAdmin = user.role === "admin"
               const initialsName = user.businessName?.trim() || user.name
@@ -111,14 +161,81 @@ export function AdminUserTable({
                   </td>
 
                   <td className="px-4 py-3">
-                    <span
-                      className={cn(
-                        "inline-flex rounded-full px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em]",
-                        roleStyles[user.role],
+                    <div className="flex flex-col items-start gap-2">
+                      <span
+                        className={cn(
+                          "inline-flex rounded-full px-2.5 py-1 text-[0.65rem] font-bold uppercase tracking-[0.12em]",
+                          roleStyles[user.role],
+                        )}
+                      >
+                        {user.role}
+                      </span>
+
+                      {isSelf ? (
+                        <span className="text-xs text-muted-foreground">
+                          Cannot change your own role
+                        </span>
+                      ) : editingRole ? (
+                        <div className="flex flex-wrap items-center gap-1">
+                          <label htmlFor={`admin-role-${user.id}`} className="sr-only">
+                            New role for {user.name}
+                          </label>
+                          <select
+                            id={`admin-role-${user.id}`}
+                            value={roleDraft}
+                            disabled={busy}
+                            onChange={(event) =>
+                              setRoleDraft(event.target.value as DashboardRole)
+                            }
+                            className={cn(
+                              "h-7 rounded-lg border border-input bg-background px-2 text-xs outline-none",
+                              "focus:border-brand focus:ring-3 focus:ring-brand/10",
+                            )}
+                          >
+                            {DASHBOARD_ROLES.map((role) => (
+                              <option key={role} value={role}>
+                                {roleLabels[role]}
+                              </option>
+                            ))}
+                          </select>
+                          <Button
+                            type="button"
+                            size="xs"
+                            className="rounded-lg"
+                            disabled={busy || roleDraft === user.role}
+                            onClick={() => updateRole(user)}
+                          >
+                            {busy ? <LoaderCircle className="size-3.5 animate-spin" /> : null}
+                            Save
+                          </Button>
+                          <Button
+                            type="button"
+                            variant="ghost"
+                            size="xs"
+                            className="rounded-lg"
+                            disabled={busy}
+                            onClick={() => setEditingRoleId(null)}
+                          >
+                            Cancel
+                          </Button>
+                        </div>
+                      ) : (
+                        <Button
+                          type="button"
+                          variant="outline"
+                          size="xs"
+                          className="rounded-lg"
+                          onClick={() => {
+                            setRoleDraft(user.role)
+                            setEditingRoleId(user.id)
+                            setConfirmingId(null)
+                          }}
+                        >
+                          <UserCog className="size-3.5" />
+                          Change role
+                        </Button>
                       )}
-                    >
-                      {user.role}
-                    </span>
+                    </div>
                   </td>
 
                   <td className="px-4 py-3">
@@ -191,7 +308,10 @@ export function AdminUserTable({
                           variant="outline"
                           size="xs"
                           className="rounded-lg"
-                          onClick={() => setConfirmingId(user.id)}
+                          onClick={() => {
+                            setConfirmingId(user.id)
+                            setEditingRoleId(null)
+                          }}
                         >
                           {user.isBlocked ? <CircleCheck className="size-3.5" /> : <Ban className="size-3.5" />}
                           {user.isBlocked ? "Unblock" : "Block"}

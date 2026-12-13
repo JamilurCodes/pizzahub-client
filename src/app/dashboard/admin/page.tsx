@@ -166,7 +166,7 @@ export default async function AdminOverviewPage() {
             {
               href: "/dashboard/admin/users",
               label: "Manage users",
-              description: "Search accounts, block or unblock them.",
+              description: "Search accounts, change roles, block or unblock them.",
               icon: Users,
             },
             {

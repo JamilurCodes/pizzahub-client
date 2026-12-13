@@ -53,7 +53,8 @@ export default async function AdminUsersPage({ searchParams }: { searchParams: S
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
           Blocking an account stops it from using protected PizzaHub features immediately. You cannot
-          block yourself or another admin.
+          block yourself or another admin. Promote customers or vendors to admin here — you cannot
+          change your own role, and the last admin cannot be demoted.
         </p>
       </header>
 
