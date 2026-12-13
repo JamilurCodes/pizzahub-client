@@ -125,9 +125,14 @@ export function AdminUserTable({
                     {user.role === "vendor" ? (
                       <div>
                         <p className="font-medium capitalize text-foreground">{user.subscriptionPlan}</p>
-                        {user.subscriptionExpiresAt ? (
+                        {user.subscriptionPlan === "premium" && user.subscriptionExpiresAt ? (
                           <p className="text-xs text-muted-foreground">
                             until {formatDate(user.subscriptionExpiresAt)}
+                          </p>
+                        ) : null}
+                        {user.subscriptionPlan !== "premium" && user.subscriptionExpiresAt ? (
+                          <p className="text-xs text-muted-foreground">
+                            ended {formatDate(user.subscriptionExpiresAt)}
                           </p>
                         ) : null}
                       </div>

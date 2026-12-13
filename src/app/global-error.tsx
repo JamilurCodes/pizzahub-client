@@ -7,17 +7,11 @@ import Link from "next/link";
  * app stylesheet here, so the markup is self-contained and styled inline.
  */
 export default function GlobalError({
-  error,
   retry,
 }: {
   error: unknown;
   retry: () => void;
 }) {
-  const message =
-    error instanceof Error && error.message
-      ? error.message
-      : "An unexpected error stopped this page from loading.";
-
   return (
     <html lang="en">
       <body
@@ -70,7 +64,8 @@ export default function GlobalError({
               color: "rgba(23, 19, 16, 0.68)",
             }}
           >
-            {message}
+            An unexpected error stopped this page from loading. Please try again, and come back in
+            a moment if it keeps happening.
           </p>
           <div
             style={{

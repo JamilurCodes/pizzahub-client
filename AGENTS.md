@@ -80,6 +80,8 @@ src/
     navigation.ts        # role-aware nav links
     search-params.ts     # URL param parsing helpers
     site.ts              # canonical origin + shared metadata copy
+    subscription.ts      # effective Premium-plan check (expiry aware)
+    url.ts               # http(s) image validation and next/image host guard
   types/                 # shared API types (menu, order, admin, user, …)
 ```
 

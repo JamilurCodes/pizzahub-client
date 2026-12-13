@@ -14,6 +14,7 @@ import {
 } from "lucide-react"
 import { EmptyState } from "@/components/dashboard/empty-state"
 import { StatusBadge } from "@/components/dashboard/status-badge"
+import { menuImageSrc } from "@/lib/url"
 import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { UserAvatar } from "@/components/user-avatar"
@@ -155,7 +156,7 @@ export function VendorOrderList({ orders }: { orders: VendorOrder[] }) {
                   <div className="relative h-36 w-full shrink-0 bg-secondary sm:h-auto sm:w-40">
                     {order.itemImage ? (
                       <Image
-                        src={order.itemImage}
+                        src={menuImageSrc(order.itemImage)}
                         alt={order.itemName}
                         fill
                         sizes="(max-width: 640px) 100vw, 160px"

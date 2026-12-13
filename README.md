@@ -53,8 +53,8 @@ always same-origin.
 ### Vendor dashboard
 
 - Overview with stat cards, order pipeline, menu visibility and premium subscription status.
-- Menu CRUD with image upload (ImgBB), image URL fallback, category, location, price and
-  per-status filters. Free vendors have a menu-size limit; premium vendors are unlimited.
+- Menu CRUD with ImgBB image upload, category, location, price and per-status filters. Free
+  vendors have a menu-size limit; premium vendors are unlimited.
 - Incoming orders with accept/reject actions and server-enforced state transitions.
 - Premium subscription checkout through Stripe Checkout.
 
@@ -126,6 +126,8 @@ src/
     server-api.ts              # server-component fetch helper
     dashboard.ts               # session and role guards
     site.ts                    # canonical origin + shared metadata copy
+    subscription.ts            # effective Premium-plan check (expiry aware)
+    url.ts                     # http(s) validation + next/image host fallback
   types/                       # shared API types
 ```
 
@@ -199,7 +201,10 @@ Sign out and back in so the new role is loaded.
 
 The server ships a repeatable seed that migrates older menu documents and fills
 the marketplace with a realistic dataset. The client must be running, because
-the script signs the demo accounts up through Better Auth:
+the script signs the demo accounts up through Better Auth. Legacy menu rows are
+only removed after their content has been copied into a per-vendor document, and
+the script refuses to run against a production database unless
+`SEED_ALLOW_PRODUCTION=true` is set explicitly.
 
 ```bash
 cd ../pizzahub-server
@@ -235,8 +240,9 @@ the password before exposing them publicly.
 4. Pay with the test card **4242 4242 4242 4242**, any future expiry and any CVC.
 
 The webhook handles `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
-`checkout.session.async_payment_failed` and `checkout.session.expired`. Transactions are
-idempotent through a unique index on the Stripe session id.
+`checkout.session.async_payment_failed` and `checkout.session.expired`. Each checkout session is
+claimed once through a unique index on the Stripe session id plus a `fulfilledAt` marker, so a
+replayed or duplicated event cannot extend the same subscription twice.
 
 ### 6. ImgBB (optional locally)
 

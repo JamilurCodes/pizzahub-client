@@ -45,8 +45,8 @@ export default async function AdminTransactionsPage({
           Transactions
         </h1>
         <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-          Every Premium checkout session Stripe reports. Amounts are shown in US dollars and the log
-          is read-only.
+          Every Premium checkout session Stripe reports. Amounts are shown in the checkout currency
+          and the log is read-only.
         </p>
       </header>
 

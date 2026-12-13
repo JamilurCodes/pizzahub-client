@@ -29,6 +29,7 @@ import { toast } from "@/components/ui/toast"
 import { authClient } from "@/lib/auth.client"
 import { getSafeCallbackURL } from "@/lib/navigation"
 import { isPasswordValid } from "@/lib/password"
+import { isHttpUrl } from "@/lib/url"
 import { cn } from "@/lib/utils"
 
 type Role = "customer" | "vendor"
@@ -92,6 +93,15 @@ export default function SignUpPage() {
         type: "error",
         title: "Password needs work",
         description: "Use at least 6 characters with one uppercase and one lowercase letter.",
+      })
+      return
+    }
+
+    if (image && !isHttpUrl(image)) {
+      toast.add({
+        type: "error",
+        title: "Check the photo link",
+        description: "Use a full http:// or https:// image URL, or leave it empty.",
       })
       return
     }
@@ -249,6 +259,7 @@ export default function SignUpPage() {
                   type="url"
                   className="h-11"
                   placeholder="https://example.com/photo.jpg"
+                  maxLength={2048}
                 />
               </Field>
 

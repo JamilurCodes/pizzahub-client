@@ -1,4 +1,5 @@
 import { cn } from "@/lib/utils"
+import { toHttpUrl } from "@/lib/url"
 
 type UserAvatarProps = {
   name: string
@@ -16,6 +17,12 @@ function initialsFor(name: string) {
 }
 
 export function UserAvatar({ name, image, className }: UserAvatarProps) {
+  const safeImage = image ? toHttpUrl(image) : null
+  // The URL is percent-encoded by `URL`; quote any remaining CSS delimiters.
+  const backgroundImage = safeImage
+    ? `url("${safeImage.replace(/["\\]/g, (character) => encodeURIComponent(character))}")`
+    : undefined
+
   return (
     <span
       aria-hidden="true"
@@ -24,10 +31,10 @@ export function UserAvatar({ name, image, className }: UserAvatarProps) {
         className,
       )}
     >
-      {image ? (
+      {backgroundImage ? (
         <span
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: `url("${image}")` }}
+          style={{ backgroundImage }}
         />
       ) : (
         initialsFor(name)

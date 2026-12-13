@@ -12,6 +12,7 @@ import { Input } from "@/components/ui/input"
 import { toast } from "@/components/ui/toast"
 import { ApiError, apiFetch } from "@/lib/api"
 import { cn } from "@/lib/utils"
+import { menuImageSrc } from "@/lib/url"
 import {
   MENU_CATEGORIES,
   type MenuCategory,
@@ -309,7 +310,7 @@ export function MenuItemForm({
                 className="group relative aspect-4/3 overflow-hidden rounded-xl border border-black/6 bg-secondary"
               >
                 <Image
-                  src={image}
+                  src={menuImageSrc(image)}
                   alt={`${itemName || "Menu item"} photo ${index + 1}`}
                   fill
                   sizes="(max-width: 640px) 45vw, 180px"

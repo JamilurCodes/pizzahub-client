@@ -11,6 +11,7 @@ import { Input } from "@/components/ui/input"
 import { toast } from "@/components/ui/toast"
 import { ApiError, apiFetch } from "@/lib/api"
 import { authClient } from "@/lib/auth.client"
+import { isHttpUrl } from "@/lib/url"
 import type { UploadResponse } from "@/types/menu"
 import type { DashboardRole } from "@/types/user"
 
@@ -28,15 +29,6 @@ function formatDate(value: string | null) {
   if (!value) return "—"
   const date = new Date(value)
   return Number.isNaN(date.getTime()) ? "—" : dateFormatter.format(date)
-}
-
-function isHttpUrl(value: string) {
-  try {
-    const url = new URL(value)
-    return url.protocol === "http:" || url.protocol === "https:"
-  } catch {
-    return false
-  }
 }
 
 export function ProfileForm({
@@ -262,6 +254,7 @@ export function ProfileForm({
                 className="h-11"
                 autoComplete="organization"
                 placeholder="Your restaurant"
+                maxLength={120}
                 disabled={role !== "vendor"}
                 required={role === "vendor"}
               />
@@ -283,6 +276,7 @@ export function ProfileForm({
                 className="h-11"
                 placeholder="https://example.com/photo.jpg"
                 autoComplete="photo"
+                maxLength={2048}
               />
               <FieldDescription>
                 Leave empty to show your initials instead of a photo.
@@ -341,7 +335,7 @@ export function ProfileForm({
                 <p className="font-medium capitalize text-foreground">{plan}</p>
                 {plan === "premium" ? (
                   <p className="text-xs text-muted-foreground">
-                    Renews until {formatDate(planExpiresAt)}
+                    Active until {formatDate(planExpiresAt)}
                   </p>
                 ) : (
                   <p className="text-xs text-muted-foreground">Up to 3 active menu items</p>

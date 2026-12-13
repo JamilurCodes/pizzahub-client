@@ -6,6 +6,7 @@ import { ArrowLeft, MapPin, ShieldAlert, Store } from "lucide-react";
 import { OrderForm } from "@/components/menu/order-form";
 import { ApiError, publicApiFetch } from "@/lib/api";
 import { auth } from "@/lib/auth";
+import { menuImageSrc } from "@/lib/url";
 import type { MenuDetailsResponse } from "@/types/menu";
 
 const currency = new Intl.NumberFormat("en-US", {
@@ -73,7 +74,7 @@ export default async function MenuDetailsPage({ params }: MenuDetailsPageProps) 
         <div>
           <div className="relative aspect-5/4 overflow-hidden rounded-3xl bg-secondary">
             <Image
-              src={item.images[0] || "/images/hero-pizza.jpg"}
+              src={menuImageSrc(item.images[0])}
               alt={item.itemName}
               fill
               sizes="(max-width: 1024px) 100vw, 60vw"
@@ -84,7 +85,7 @@ export default async function MenuDetailsPage({ params }: MenuDetailsPageProps) 
             <div className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-4">
               {item.images.slice(1).map((image, index) => (
                 <div key={`${image}-${index}`} className="relative aspect-square overflow-hidden rounded-xl bg-secondary">
-                  <Image src={image} alt={`${item.itemName} photo ${index + 2}`} fill sizes="160px" className="object-cover" />
+                  <Image src={menuImageSrc(image)} alt={`${item.itemName} photo ${index + 2}`} fill sizes="160px" className="object-cover" />
                 </div>
               ))}
             </div>

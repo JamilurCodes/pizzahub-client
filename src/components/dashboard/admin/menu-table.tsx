@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { ApiError, apiFetch } from "@/lib/api"
 import { formatOrderPrice } from "@/lib/order-format"
+import { menuImageSrc } from "@/lib/url"
 import type { MenuItem, MenuStatus } from "@/types/menu"
 
 type PendingAction = "approve" | "reject" | "inactive" | "delete"
@@ -107,7 +108,7 @@ export function AdminMenuTable({ items }: { items: MenuItem[] }) {
                       <div className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-secondary">
                         {item.images[0] ? (
                           <Image
-                            src={item.images[0]}
+                            src={menuImageSrc(item.images[0])}
                             alt={item.itemName}
                             fill
                             sizes="48px"

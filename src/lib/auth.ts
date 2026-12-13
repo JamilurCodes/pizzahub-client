@@ -25,6 +25,45 @@ const trustedOrigins = [
   .map((origin) => origin?.trim().replace(/\/+$/, ""))
   .filter((origin): origin is string => Boolean(origin));
 
+/**
+ * Image and business-name fields are user-controlled, so validate them in the
+ * database hooks as well as in the forms. This stops a crafted request from
+ * storing a `javascript:`/`data:` image or an unbounded business name.
+ */
+function normaliseImage(value: unknown) {
+  if (value === undefined || value === null || value === "") return undefined;
+  if (typeof value !== "string") {
+    throw new APIError("BAD_REQUEST", { message: "Profile image must be an http(s) URL." });
+  }
+
+  try {
+    const url = new URL(value.trim());
+
+    if (url.protocol === "http:" || url.protocol === "https:") return url.href;
+  } catch {
+    // Fall through to the shared validation error below.
+  }
+
+  throw new APIError("BAD_REQUEST", { message: "Profile image must be an http(s) URL." });
+}
+
+function normaliseBusinessName(value: unknown) {
+  if (typeof value !== "string") return "";
+  return value.trim().slice(0, 120);
+}
+
+function normaliseName(value: unknown) {
+  if (typeof value !== "string") return undefined;
+
+  const name = value.trim().slice(0, 80);
+
+  if (!name) {
+    throw new APIError("BAD_REQUEST", { message: "Name cannot be empty." });
+  }
+
+  return name;
+}
+
 export const auth = betterAuth({
   baseURL: process.env.BETTER_AUTH_URL,
   trustedOrigins,
@@ -101,7 +140,10 @@ export const auth = betterAuth({
             data: {
               ...user,
               role,
-              businessName: role === "vendor" ? user.businessName : undefined,
+              name: normaliseName(user.name) ?? user.name,
+              image: normaliseImage(user.image),
+              businessName:
+                role === "vendor" ? normaliseBusinessName(user.businessName) : undefined,
             },
           };
         },
@@ -116,15 +158,43 @@ export const auth = betterAuth({
            * value would survive. Re-assert the role already stored on the
            * session instead, which pins it to the value minted at sign-up.
            */
-          if (data.role === undefined) return;
+          const currentUser = context?.context.session?.user;
 
-          const currentRole = context?.context.session?.user.role;
+          if (currentUser?.isBlocked) {
+            throw new APIError("FORBIDDEN", {
+              message: "Your account has been blocked. Contact support for help.",
+            });
+          }
 
-          return {
-            data: {
-              role: typeof currentRole === "string" ? currentRole : "customer",
-            },
-          };
+          const currentRole = currentUser?.role;
+          const updates: {
+            role?: string;
+            name?: string;
+            image?: string;
+            businessName?: string;
+          } = {};
+
+          if (data.role !== undefined) {
+            updates.role = typeof currentRole === "string" ? currentRole : "customer";
+          }
+
+          if (data.name !== undefined) {
+            const name = normaliseName(data.name);
+
+            if (name !== undefined) updates.name = name;
+          }
+
+          if (data.image !== undefined) {
+            updates.image = normaliseImage(data.image) ?? "";
+          }
+
+          if (data.businessName !== undefined && currentRole === "vendor") {
+            updates.businessName = normaliseBusinessName(data.businessName);
+          }
+
+          if (Object.keys(updates).length === 0) return;
+
+          return { data: updates };
         },
       },
     },

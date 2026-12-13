@@ -1,6 +1,7 @@
 import { UserRound } from "lucide-react"
 import { ProfileForm } from "@/components/dashboard/profile/profile-form"
 import { getDashboardSession } from "@/lib/dashboard"
+import { hasActivePremium } from "@/lib/subscription"
 import { normalizeRole } from "@/types/user"
 
 export const metadata = {
@@ -10,6 +11,13 @@ export const metadata = {
 export default async function ProfilePage() {
   const session = await getDashboardSession("/dashboard/profile")
   const user = session.user
+
+  // Better Auth stores the last purchased plan, so an expired subscription
+  // must be reported as free here instead of as an active Premium plan.
+  const hasActivePremiumPlan = hasActivePremium(
+    user.subscriptionPlan,
+    user.subscriptionExpiresAt,
+  )
 
   return (
     <div className="space-y-6">
@@ -33,7 +41,7 @@ export default async function ProfilePage() {
         image={user.image ?? null}
         businessName={user.businessName ?? null}
         role={normalizeRole(user.role)}
-        plan={user.subscriptionPlan ?? "free"}
+        plan={hasActivePremiumPlan ? "premium" : "free"}
         planExpiresAt={user.subscriptionExpiresAt ? user.subscriptionExpiresAt.toISOString() : null}
         memberSince={user.createdAt.toISOString()}
       />

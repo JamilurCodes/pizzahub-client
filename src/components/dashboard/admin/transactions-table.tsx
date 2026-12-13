@@ -46,7 +46,7 @@ export function AdminTransactionsTable({ transactions }: { transactions: AdminTr
                   </td>
                   <td className="px-4 py-3 capitalize text-foreground/80">{transaction.plan}</td>
                   <td className="px-4 py-3 font-semibold text-brand">
-                    {formatOrderPrice(transaction.amount)}
+                    {formatOrderPrice(transaction.amount, transaction.currency)}
                   </td>
                   <td className="px-4 py-3">
                     <span

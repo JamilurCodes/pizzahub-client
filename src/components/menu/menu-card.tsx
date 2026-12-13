@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, MapPin, Sparkles } from "lucide-react";
+import { menuImageSrc } from "@/lib/url";
 import type { MenuItem } from "@/types/menu";
 
 const currency = new Intl.NumberFormat("en-US", {
@@ -10,7 +11,7 @@ const currency = new Intl.NumberFormat("en-US", {
 });
 
 export function MenuCard({ item }: { item: MenuItem }) {
-  const image = item.images[0] || "/images/hero-pizza.jpg";
+  const image = menuImageSrc(item.images[0]);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-black/6 bg-card shadow-[0_12px_36px_-28px_rgba(23,19,16,0.45)] transition-all duration-200 hover:-translate-y-1 hover:shadow-[0_20px_45px_-28px_rgba(23,19,16,0.4)]">

@@ -10,6 +10,7 @@ import { StatusBadge } from "@/components/dashboard/status-badge"
 import { Button, buttonVariants } from "@/components/ui/button"
 import { toast } from "@/components/ui/toast"
 import { ApiError, apiFetch } from "@/lib/api"
+import { menuImageSrc } from "@/lib/url"
 import { cn } from "@/lib/utils"
 import type { MenuStatus, VendorMenuItem, VendorMenuItemResponse } from "@/types/menu"
 
@@ -174,7 +175,7 @@ export function VendorMenuList({ items }: { items: VendorMenuItem[] }) {
                 <div className="flex flex-col sm:flex-row">
                   <div className="relative h-40 w-full shrink-0 bg-secondary sm:h-auto sm:w-44">
                     <Image
-                      src={item.images[0] || "/images/hero-pizza.jpg"}
+                      src={menuImageSrc(item.images[0])}
                       alt={item.itemName}
                       fill
                       sizes="(max-width: 640px) 100vw, 176px"
